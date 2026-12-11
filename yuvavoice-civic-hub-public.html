@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>YuvaVoice — Civic Hub for Young India</title>
+<meta property="og:title" content="YuvaVoice — Civic Hub for Young India">
+<meta property="og:description" content="Apni gali, apni awaaz. Post local issues, escalate to government portals, voter guide, reps and youth schemes.">
+<meta property="og:type" content="website">
+<meta name="description" content="Post local civic issues, upvote, comment, track status, vote in the weekly youth poll, know your rights, voter ID guide, verified representatives and youth schemes — in Hindi, English, Hinglish and Marathi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EFFF; --ink:#17131F; --card:#FFFFFF;
+  --yellow:#FFD23F; --pink:#FF5D8F; --teal:#22C3AA; --violet:#7C5CFF;
+  --orange:#FF8A3D; --sky:#4CC9F0; --lime:#9BE15D; --red:#FF5964;
+  --shadow:5px 5px 0 var(--ink); --shadow-sm:3px 3px 0 var(--ink);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Mukta',system-ui,sans-serif;color:var(--ink);
+  background:var(--paper);
+  background-image:radial-gradient(#CFC4F5 1.6px,transparent 1.7px);
+  background-size:22px 22px;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3,.baloo{font-family:'Baloo 2','Mukta',sans-serif;line-height:1.15}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:1rem}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px 110px}
+header.top{position:sticky;top:0;z-index:50;background:var(--yellow);border-bottom:3px solid var(--ink)}
+.top-in{max-width:1080px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-family:'Baloo 2';font-weight:800;font-size:1.45rem}
+.logo .badge{background:var(--pink);color:#fff;border:2.5px solid var(--ink);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;box-shadow:var(--shadow-sm);transform:rotate(-6deg);flex:none}
+.logo small{display:block;font-family:'Mukta';font-weight:700;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.langs{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.lang-btn{border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:6px 13px;font-weight:800;font-size:.85rem;min-height:38px;box-shadow:2px 2px 0 var(--ink);transition:transform .08s,background .15s}
+.lang-btn:active{transform:translate(2px,2px);box-shadow:none}
+.lang-btn.active{background:var(--ink);color:var(--yellow)}
+.hero{padding:30px 0 8px}
+.hero .kick{display:inline-block;background:var(--teal);border:2.5px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:800;font-size:.82rem;transform:rotate(-2deg);box-shadow:var(--shadow-sm)}
+.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:800;margin:14px 0 8px;max-width:16ch}
+.hero h1 .hl{background:var(--pink);color:#fff;padding:0 .18em;border:3px solid var(--ink);border-radius:14px;display:inline-block;transform:rotate(-1.5deg);box-shadow:var(--shadow-sm)}
+.hero h1 .hl2{background:var(--yellow);padding:0 .18em;border:3px solid var(--ink);border-radius:14px;display:inline-block;transform:rotate(1.2deg);box-shadow:var(--shadow-sm)}
+.hero p.sub{font-size:1.08rem;font-weight:600;max-width:56ch;color:#3B3450}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{border:3px solid var(--ink);border-radius:14px;padding:12px 22px;font-weight:800;font-size:1rem;box-shadow:var(--shadow);transition:transform .08s,box-shadow .08s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;background:#fff;color:var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--violet);color:#fff}
+.btn.sunny{background:var(--yellow)}
+.btn.pinky{background:var(--pink);color:#fff}
+.btn.small{padding:8px 16px;font-size:.92rem;box-shadow:var(--shadow-sm);min-height:42px;border-width:2.5px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.stat{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:10px 18px;box-shadow:var(--shadow-sm);text-align:center;min-width:104px}
+.stat:nth-child(1){transform:rotate(-1.6deg);background:#FFF3C4}
+.stat:nth-child(2){transform:rotate(1.3deg);background:#FFE0EC}
+.stat:nth-child(3){transform:rotate(-1deg);background:#D8F7F0}
+.stat:nth-child(4){transform:rotate(1.6deg);background:#E4DEFF}
+.stat b{font-family:'Baloo 2';font-size:1.55rem;display:block;line-height:1}
+.stat span{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.notice{margin-top:26px;background:#17131F;color:#FFF6D8;border:3px solid var(--ink);border-radius:var(--r);padding:16px 18px;box-shadow:6px 6px 0 var(--pink);display:flex;gap:14px;align-items:flex-start}
+.notice .ic{font-size:1.5rem;line-height:1;flex:none}
+.notice b{color:var(--yellow)}
+.notice p{font-weight:600;font-size:.97rem}
+nav.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:28px 0 6px}
+.tab-btn{border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px 18px;font-weight:800;font-size:.95rem;box-shadow:var(--shadow-sm);min-height:44px;transition:transform .08s,background .15s}
+.tab-btn:active{transform:translate(2px,2px);box-shadow:none}
+.tab-btn.active{background:var(--ink);color:#fff}
+section.panel{display:none;padding-top:18px}
+section.panel.open{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.panel.open{animation:none}html{scroll-behavior:auto}}
+.sec-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:800}
+.sec-head .tag{border:2.5px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:800;font-size:.8rem;box-shadow:2px 2px 0 var(--ink);transform:rotate(-2deg)}
+.sec-sub{font-weight:600;color:#3B3450;max-width:62ch;margin-bottom:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.chip{border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:7px 15px;font-weight:800;font-size:.88rem;min-height:40px;box-shadow:2px 2px 0 var(--ink)}
+.chip.active{background:var(--yellow)}
+.feed{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:760px){.feed{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;position:relative}
+.issue-card{display:flex;flex-direction:column;gap:10px}
+.issue-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.cat-sticker{border:2.5px solid var(--ink);border-radius:10px;padding:3px 11px;font-weight:800;font-size:.82rem;box-shadow:2px 2px 0 var(--ink);transform:rotate(-1.5deg);display:inline-flex;gap:6px;align-items:center}
+.status-pill{margin-left:auto;border:2.5px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:800;font-size:.8rem}
+.issue-card h3{font-size:1.22rem;font-weight:800;word-break:break-word}
+.issue-card .desc{font-weight:500;color:#332C47;word-break:break-word}
+.meta{font-size:.86rem;font-weight:700;color:#6A6184;display:flex;gap:12px;flex-wrap:wrap}
+.track{display:flex;align-items:flex-start;margin:4px 0 2px}
+.track .step{display:flex;flex-direction:column;align-items:center;flex:none;width:60px;text-align:center}
+.track .dotp{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;z-index:1}
+.track .step.done .dotp{background:var(--teal)}
+.track .step.now .dotp{background:var(--yellow);box-shadow:0 0 0 4px #FFE9A8}
+.track .step span{font-size:.66rem;font-weight:800;margin-top:3px;line-height:1.1}
+.track .bar{flex:1;height:5px;background:#E7E0FA;border:1.5px solid var(--ink);border-radius:99px;margin:7px -6px 0}
+.track .bar.done{background:var(--teal)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.act-btn{border:2.5px solid var(--ink);background:#fff;border-radius:12px;padding:8px 14px;font-weight:800;font-size:.9rem;min-height:42px;box-shadow:2px 2px 0 var(--ink);display:inline-flex;align-items:center;gap:6px;transition:transform .08s}
+.act-btn:active{transform:translate(2px,2px);box-shadow:none}
+.act-btn.voted{background:var(--pink);color:#fff}
+.act-btn.saved{background:var(--yellow)}
+.act-btn.advance{background:var(--teal)}
+.act-btn.danger{background:#FFE3E6}
+.comments{border-top:2.5px dashed #CFC4F5;padding-top:12px;display:none;flex-direction:column;gap:10px}
+.comments.open{display:flex}
+.comment{background:#F6F2FF;border:2px solid var(--ink);border-radius:12px;padding:9px 13px}
+.comment b{font-size:.88rem}
+.comment p{font-size:.94rem;font-weight:500;word-break:break-word}
+.comment time{font-size:.75rem;font-weight:700;color:#6A6184}
+.cform{display:flex;gap:8px}
+.cform input{flex:1;border:2.5px solid var(--ink);border-radius:12px;padding:10px 13px;min-width:0;background:#fff;min-height:44px}
+.empty{grid-column:1/-1;text-align:center;background:#fff;border:3px dashed var(--ink);border-radius:var(--r);padding:36px 20px;font-weight:700}
+.empty .big{font-size:2.4rem;display:block;margin-bottom:8px}
+.post-box{background:#FFF9E3;border:3px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--violet);padding:20px;margin-bottom:22px;display:none}
+.post-box.open{display:block;animation:pop .25s ease}
+.post-box h3{font-size:1.35rem;margin-bottom:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:6px}
+.field input,.field textarea{width:100%;border:2.5px solid var(--ink);border-radius:12px;padding:11px 13px;background:#fff;min-height:46px}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field textarea:focus,.cform input:focus{outline:3px solid var(--sky);outline-offset:1px}
+.cat-pick{display:flex;gap:8px;flex-wrap:wrap}
+.cat-pick .chip.sel{background:var(--pink);color:#fff}
+.form-err{display:none;background:#FFE3E6;border:2.5px solid var(--ink);border-radius:12px;padding:11px 14px;font-weight:700;margin-bottom:14px}
+.form-err.show{display:block}
+.hint{font-size:.83rem;font-weight:600;color:#6A6184;margin-top:5px}
+.poll-card{background:#fff;border:3px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--teal);padding:20px;margin-bottom:26px}
+.poll-card h3{font-size:1.35rem;margin-bottom:4px}
+.poll-opt{width:100%;text-align:left;border:2.5px solid var(--ink);background:#F6F2FF;border-radius:14px;padding:13px 16px;font-weight:800;font-size:1rem;margin-top:11px;position:relative;overflow:hidden;min-height:52px}
+.poll-opt .fill{position:absolute;inset:0;background:var(--yellow);width:0;transition:width .5s ease}
+.poll-opt .row{position:relative;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.poll-opt.mine{background:#FFE0EC}
+.poll-opt.mine .fill{background:var(--pink);opacity:.45}
+.poll-note{font-size:.82rem;font-weight:700;color:#6A6184;margin-top:12px}
+.rights{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:680px){.rights{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.rights{grid-template-columns:1fr 1fr 1fr}}
+.right-card{border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;background:#fff}
+.right-card .ric{font-size:1.9rem;display:block;margin-bottom:8px}
+.right-card h3{font-size:1.15rem;margin-bottom:6px}
+.right-card p{font-weight:500;color:#332C47;font-size:.95rem}
+.right-card .law{margin-top:10px;display:inline-block;background:var(--ink);color:var(--yellow);border-radius:8px;padding:2px 10px;font-size:.78rem;font-weight:800}
+.steps{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:22px}
+@media(min-width:760px){.steps{grid-template-columns:1fr 1fr}}
+.step-card{background:#fff;border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;display:flex;gap:14px}
+.step-num{flex:none;width:44px;height:44px;border:2.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:1.2rem;box-shadow:2px 2px 0 var(--ink);transform:rotate(-5deg)}
+.step-card h3{font-size:1.12rem;margin-bottom:4px}
+.step-card p{font-weight:500;color:#332C47;font-size:.95rem}
+.eci-box{background:var(--violet);color:#fff;border:3px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--ink);padding:22px;margin-bottom:22px}
+.eci-box h3{font-size:1.4rem;margin-bottom:6px}
+.eci-box p{font-weight:600;max-width:60ch}
+.age-box{background:#E8FBF6;border:3px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--orange);padding:20px}
+.age-box h3{font-size:1.25rem;margin-bottom:6px}
+.age-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.age-row input{border:2.5px solid var(--ink);border-radius:12px;padding:10px 13px;background:#fff;min-height:48px}
+.age-result{margin-top:14px;font-weight:800;font-size:1.02rem;display:none;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:12px 15px}
+.age-result.show{display:block}
+.reps{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:680px){.reps{grid-template-columns:1fr 1fr}}
+.rep-card{background:#fff;border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;position:relative;overflow:hidden}
+.rep-card::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;border-bottom:3px solid var(--ink)}
+.rep-card.c1::before{background:var(--orange)} .rep-card.c2::before{background:var(--sky)}
+.rep-card.c3::before{background:var(--lime)} .rep-card.c4::before{background:var(--pink)}
+.rep-role{display:inline-block;border:2.5px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:800;font-size:.8rem;background:var(--yellow);margin:8px 0 10px;transform:rotate(-1.5deg)}
+.rep-card h3{font-size:1.4rem}
+.rep-card .seat{font-weight:800;color:#5A4E7E}
+.rep-card .party{font-weight:600;color:#332C47;margin-top:4px}
+.verified{position:absolute;top:22px;right:16px;background:var(--teal);border:2.5px solid var(--ink);border-radius:999px;padding:2px 11px;font-weight:800;font-size:.75rem;transform:rotate(3deg)}
+.schemes{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:820px){.schemes{grid-template-columns:1fr 1fr 1fr}}
+.scheme-card{border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:9px;background:#fff}
+.scheme-card .sic{font-size:2rem}
+.scheme-card h3{font-size:1.25rem}
+.scheme-card p{font-weight:500;color:#332C47;font-size:.95rem}
+.scheme-card .who{font-weight:800;font-size:.85rem}
+.scheme-card .btn{margin-top:auto;justify-content:center}
+.official{font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6A6184}
+footer{margin-top:44px;border-top:3px solid var(--ink);padding-top:20px;font-weight:600;color:#3B3450;font-size:.93rem}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,160%);opacity:0;visibility:hidden;pointer-events:none;background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:13px 22px;font-weight:800;box-shadow:4px 4px 0 var(--pink);z-index:99;transition:transform .3s ease,opacity .3s ease,visibility .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+/* ===== flagship additions ===== */
+[hidden]{display:none!important}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) rotate(.6deg)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(34px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes authIn{from{opacity:0;transform:translateY(22px) rotate(-.5deg)}to{opacity:1;transform:none}}
+.issue-card,.right-card,.scheme-card,.rep-card,.step-card{animation:cardIn .5s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0ms)}
+.issue-card,.right-card,.scheme-card,.rep-card{transition:transform .16s ease,box-shadow .16s ease}
+@media(hover:hover){
+ .issue-card:hover,.right-card:hover,.scheme-card:hover,.rep-card:hover{transform:translate(-2px,-4px) rotate(-.3deg);box-shadow:8px 9px 0 var(--ink)}
+ .btn:hover,.tab-btn:hover,.chip:hover,.act-btn:hover{transform:translate(-1px,-2px)}
+ .poll-opt:hover{transform:translateX(4px)}
+}
+.hero{position:relative}
+.hero .float-sticker{position:absolute;font-size:2rem;animation:floaty 3.4s ease-in-out infinite;pointer-events:none;filter:drop-shadow(2px 3px 0 rgba(23,19,31,.25))}
+.hero .fs1{top:16px;right:6%}.hero .fs2{top:96px;right:16%;animation-delay:.7s;font-size:1.6rem}.hero .fs3{top:52px;right:27%;animation-delay:1.3s;font-size:1.4rem}
+@media(max-width:640px){.hero .fs3{display:none}.hero .fs1{right:2%}.hero .fs2{right:12%}}
+.logo .badge{animation:wiggle 2.6s ease-in-out infinite}
+.ticker{margin-top:22px;background:var(--ink);color:var(--yellow);border:3px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--teal);transform:rotate(-.6deg)}
+.ticker-track{display:flex;width:max-content;animation:tickerMove 22s linear infinite;padding:9px 0;font-family:'Baloo 2';font-weight:800;white-space:nowrap}
+.ticker-track span{padding:0 18px}
+.profile-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.profile-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px 13px 4px 5px;font-weight:800;box-shadow:2px 2px 0 var(--ink);max-width:220px}
+.profile-chip .avatar{width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-family:'Baloo 2';flex:none}
+.profile-chip .pname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-btn{border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:6px 13px;font-weight:800;font-size:.85rem;min-height:38px;box-shadow:2px 2px 0 var(--ink);transition:transform .08s}
+.mini-btn:active{transform:translate(2px,2px);box-shadow:none}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.search-row input,.search-row select{border:2.5px solid var(--ink);border-radius:12px;padding:11px 14px;background:#fff;min-height:48px;box-shadow:3px 3px 0 var(--ink);font-weight:700}
+.search-row input{flex:1;min-width:190px}
+.act-btn.escalate{background:var(--orange)}
+.act-btn.shareb{background:var(--sky)}
+.act-btn.detailb{background:#E4DEFF}
+.issue-card h3{cursor:pointer}
+/* auth */
+#authScreen{min-height:100dvh;display:grid;place-items:center;padding:22px 14px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.auth-card{width:100%;max-width:460px;background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--pink);padding:26px 24px;animation:authIn .45s cubic-bezier(.2,.9,.3,1.2) both;position:relative}
+.auth-card::before{content:"✊";position:absolute;top:-24px;right:18px;font-size:2.1rem;background:var(--yellow);border:3px solid var(--ink);border-radius:50%;width:56px;height:56px;display:grid;place-items:center;box-shadow:var(--shadow-sm);animation:floaty 3s ease-in-out infinite}
+.auth-logo{display:flex;align-items:center;gap:10px;font-family:'Baloo 2';font-weight:800;font-size:1.6rem}
+.auth-logo .badge{background:var(--pink);color:#fff;border:2.5px solid var(--ink);border-radius:12px;width:42px;height:42px;display:grid;place-items:center;box-shadow:var(--shadow-sm);transform:rotate(-6deg)}
+.auth-card h1{font-size:1.85rem;margin:14px 0 4px}
+.auth-sub{font-weight:600;color:#3B3450;margin-bottom:16px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:18px}
+.auth-tabs button{flex:1;border:2.5px solid var(--ink);background:#F6F2FF;border-radius:12px;padding:11px;font-weight:800;min-height:48px;box-shadow:2px 2px 0 var(--ink)}
+.auth-tabs button.active{background:var(--ink);color:var(--yellow)}
+.auth-note{background:#FFF3C4;border:2.5px solid var(--ink);border-radius:12px;padding:11px 14px;font-weight:700;font-size:.9rem;margin-top:16px}
+.auth-err{display:none;background:#FFE3E6;border:2.5px solid var(--ink);border-radius:12px;padding:11px 14px;font-weight:800;margin-bottom:14px}
+.auth-err.show{display:block}
+.auth-card .field input{width:100%}
+.pass-wrap{position:relative}.pass-wrap input{padding-right:52px}
+.eye-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:none;font-size:1.15rem;min-width:42px;min-height:42px}
+.profile-list{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.profile-list:empty{display:none}
+.profile-list button{border:2.5px solid var(--ink);background:#E8FBF6;border-radius:999px;padding:7px 14px;font-weight:800;box-shadow:2px 2px 0 var(--ink);min-height:40px}
+.auth-langs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.auth-submit{width:100%;justify-content:center;font-size:1.05rem}
+/* sheet modal */
+.sheet-overlay{position:fixed;inset:0;background:rgba(23,19,31,.62);z-index:90;display:grid;place-items:end center;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@media(min-width:640px){.sheet-overlay{place-items:center}}
+.sheet{background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--pink);width:100%;max-width:560px;max-height:88dvh;overflow:auto;padding:22px;animation:sheetUp .32s cubic-bezier(.2,.9,.3,1.15) both}
+.sheet-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.sheet-head h3{font-size:1.45rem;flex:1;word-break:break-word}
+.sheet-close{flex:none;width:42px;height:42px;border:2.5px solid var(--ink);border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:1.05rem;box-shadow:2px 2px 0 var(--ink)}
+.sheet textarea{width:100%;min-height:190px;border:2.5px solid var(--ink);border-radius:12px;padding:12px;background:#fff;font-weight:600;resize:vertical}
+.sheet-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sheet-actions .btn{flex:1;justify-content:center;min-width:150px}
+.preview-card{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:var(--shadow-sm);padding:16px;transform:rotate(-.7deg);margin-bottom:14px}
+.preview-card h4{font-family:'Baloo 2';font-size:1.2rem;margin:8px 0 4px;word-break:break-word}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share-grid .btn{justify-content:center;padding:12px 8px}
+@media(max-width:420px){.share-grid{grid-template-columns:1fr}}
+.govt-links{display:grid;gap:10px;margin-top:14px}
+.govt-links a{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:14px 16px;font-weight:800;text-decoration:none;box-shadow:var(--shadow-sm)}
+.govt-links a small{display:block;font-weight:700;color:#6A6184}
+@media (prefers-reduced-motion:reduce){
+ .issue-card,.right-card,.scheme-card,.rep-card,.step-card,.auth-card,.sheet{animation:none}
+ .ticker-track,.hero .float-sticker,.logo .badge,.auth-card::before{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div id="authScreen">
+  <div class="auth-card">
+    <div class="auth-logo"><span class="badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>YuvaVoice</div>
+    <h1 data-i18n="authTitle"></h1>
+    <p class="auth-sub" data-i18n="authSub"></p>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" id="authTabLogin" class="active" data-i18n="login"></button>
+      <button type="button" id="authTabSignup" data-i18n="signup"></button>
+    </div>
+    <div class="profile-list" id="profileList"></div>
+    <form id="authForm" novalidate>
+      <div class="auth-err" id="authErr" role="alert"></div>
+      <div class="field">
+        <label for="authName" data-i18n="displayName"></label>
+        <input id="authName" maxlength="30" autocomplete="username">
+        <p class="hint" data-i18n="nameHint"></p>
+      </div>
+      <div class="field">
+        <label for="authPass" data-i18n="password"></label>
+        <div class="pass-wrap">
+          <input id="authPass" type="password" maxlength="72" autocomplete="current-password">
+          <button type="button" class="eye-btn" id="eyeBtn" aria-label="Show password">👁️</button>
+        </div>
+        <p class="hint" data-i18n="passHint"></p>
+      </div>
+      <button type="submit" class="btn primary auth-submit" id="authSubmit"></button>
+    </form>
+    <p class="auth-note">🔐 Public version — accounts live only on this device/browser. Google sign-in is not available here; the full shared-login version is the main app.</p>
+    <div class="auth-langs" role="group" aria-label="Language">
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="hi">हिन्दी</button>
+      <button class="lang-btn" data-lang="hinglish">Hinglish</button>
+      <button class="lang-btn" data-lang="mr">मराठी</button>
+    </div>
+  </div>
+</div>
+<div id="appRoot" hidden>
+
+<header class="top">
+  <div class="top-in">
+    <div class="logo">
+      <span class="badge" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+      </span>
+      <span>YuvaVoice<small data-i18n="tagline">Civic Hub · Young India</small></span>
+    </div>
+    <div class="profile-bar">
+      <span class="profile-chip"><span class="avatar" id="profileAvatar">Y</span><span class="pname" id="profileName"></span></span>
+      <button class="mini-btn" id="switchBtn" data-i18n="switchProfile"></button>
+      <button class="mini-btn" id="logoutBtn" data-i18n="logout"></button>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="hi">हिन्दी</button>
+      <button class="lang-btn" data-lang="hinglish">Hinglish</button>
+      <button class="lang-btn" data-lang="mr">मराठी</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero"><span class="float-sticker fs1" aria-hidden="true">📣</span><span class="float-sticker fs2" aria-hidden="true">✊</span><span class="float-sticker fs3" aria-hidden="true">🗳️</span>
+    <span class="kick" data-i18n="kick">✊ Youth power, mohalla level</span>
+    <h1><span data-i18n="heroA">Apni gali,</span> <span class="hl" data-i18n="heroB">apni awaaz.</span> <span class="hl2" data-i18n="heroC">Fix it together.</span></h1>
+    <p class="sub" data-i18n="heroSub"></p>
+    <div class="hero-cta">
+      <button class="btn primary" id="heroPostBtn">📣 <span data-i18n="postIssue"></span></button>
+      <button class="btn sunny" data-goto="vote">🗳️ <span data-i18n="voterGuide"></span></button>
+      <button class="btn pinky" data-goto="poll">🔥 <span data-i18n="weeklyPoll"></span></button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statIssues">0</b><span data-i18n="statIssues"></span></div>
+      <div class="stat"><b id="statVotes">0</b><span data-i18n="statVotes"></span></div>
+      <div class="stat"><b id="statFixed">0</b><span data-i18n="statFixed"></span></div>
+      <div class="stat"><b id="statSaved">0</b><span data-i18n="statSaved"></span></div>
+    </div>
+    <div class="notice" role="note">
+      <span class="ic" aria-hidden="true">📱</span>
+      <p><b data-i18n="noticeTitle"></b> <span data-i18n="noticeBody"></span></p>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab-btn active" data-tab="feed">🏘️ <span data-i18n="tabFeed"></span></button>
+    <button class="tab-btn" data-tab="poll">🔥 <span data-i18n="tabPoll"></span></button>
+    <button class="tab-btn" data-tab="vote">🗳️ <span data-i18n="tabVote"></span></button>
+    <button class="tab-btn" data-tab="reps">🏛️ <span data-i18n="tabReps"></span></button>
+    <button class="tab-btn" data-tab="schemes">🎓 <span data-i18n="tabSchemes"></span></button>
+  </nav>
+
+  <section class="panel open" id="panel-feed">
+    <div class="sec-head">
+      <h2 data-i18n="feedTitle"></h2>
+      <span class="tag" style="background:var(--sky)" data-i18n="feedTag"></span>
+      <button class="btn small primary" id="togglePostBtn" style="margin-left:auto">＋ <span data-i18n="postIssue"></span></button>
+    </div>
+    <p class="sec-sub" data-i18n="feedSub"></p>
+
+    <form class="post-box" id="postForm" novalidate>
+      <h3>📣 <span data-i18n="formTitle"></span></h3>
+      <div class="form-err" id="formErr" role="alert"></div>
+      <div class="field">
+        <label data-i18n="fCategory"></label>
+        <div class="cat-pick" id="catPick"></div>
+      </div>
+      <div class="field">
+        <label for="fTitle" data-i18n="fTitle"></label>
+        <input id="fTitle" maxlength="90" autocomplete="off">
+        <p class="hint" data-i18n="fTitleHint"></p>
+      </div>
+      <div class="field">
+        <label for="fArea" data-i18n="fArea"></label>
+        <input id="fArea" maxlength="60" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="fDesc" data-i18n="fDesc"></label>
+        <textarea id="fDesc" maxlength="500"></textarea>
+        <p class="hint" data-i18n="fDescHint"></p>
+      </div>
+      <div class="field">
+        <label for="fName" data-i18n="fName"></label>
+        <input id="fName" maxlength="30" autocomplete="off">
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="submit" class="btn primary">🚀 <span data-i18n="fSubmit"></span></button>
+        <button type="button" class="btn" id="cancelPostBtn" data-i18n="cancel"></button>
+      </div>
+    </form>
+
+    <div class="search-row">
+      <input id="searchInput" type="search" maxlength="80" autocomplete="off">
+      <select id="citySelect" aria-label="City"></select>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="feed" id="feed"></div>
+  </section>
+
+  <section class="panel" id="panel-poll">
+    <div class="sec-head">
+      <h2 data-i18n="pollTitle"></h2>
+      <span class="tag" style="background:var(--pink);color:#fff" data-i18n="pollTag"></span>
+    </div>
+    <p class="sec-sub" data-i18n="pollSub"></p>
+    <div class="poll-card">
+      <h3 id="pollQ"></h3>
+      <div id="pollOpts"></div>
+      <p class="poll-note" id="pollNote"></p>
+    </div>
+    <div class="sec-head">
+      <h2 data-i18n="rightsTitle"></h2>
+      <span class="tag" style="background:var(--lime)" data-i18n="rightsTag"></span>
+    </div>
+    <p class="sec-sub" data-i18n="rightsSub"></p>
+    <div class="rights" id="rightsGrid"></div>
+  </section>
+
+  <section class="panel" id="panel-vote">
+    <div class="sec-head">
+      <h2 data-i18n="voteTitle"></h2>
+      <span class="tag" style="background:var(--yellow)" data-i18n="voteTag"></span>
+    </div>
+    <p class="sec-sub" data-i18n="voteSub"></p>
+    <div class="steps" id="voteSteps"></div>
+    <div class="eci-box">
+      <h3>🏛️ <span data-i18n="eciTitle"></span></h3>
+      <p data-i18n="eciBody"></p>
+      <p style="margin-top:16px"><a class="btn sunny" href="https://www.eci.gov.in" target="_blank" rel="noopener noreferrer">eci.gov.in ↗</a></p>
+    </div>
+    <div class="age-box">
+      <h3>🎂 <span data-i18n="ageTitle"></span></h3>
+      <p data-i18n="ageSub" style="font-weight:600"></p>
+      <div class="age-row">
+        <input type="date" id="dobInput" aria-label="Date of birth">
+        <button class="btn small" id="ageCheckBtn" style="background:var(--orange)" data-i18n="ageCheck"></button>
+      </div>
+      <div class="age-result" id="ageResult" role="status"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-reps">
+    <div class="sec-head">
+      <h2 data-i18n="repsTitle"></h2>
+      <span class="tag" style="background:var(--sky)" data-i18n="repsTag"></span>
+    </div>
+    <p class="sec-sub" data-i18n="repsSub"></p>
+    <div class="reps" id="repsGrid"></div>
+    <p class="poll-note" style="margin-top:16px" data-i18n="repsNote"></p>
+  </section>
+
+  <section class="panel" id="panel-schemes">
+    <div class="sec-head">
+      <h2 data-i18n="schemesTitle"></h2>
+      <span class="tag" style="background:var(--lime)" data-i18n="schemesTag"></span>
+    </div>
+    <p class="sec-sub" data-i18n="schemesSub"></p>
+    <div class="schemes" id="schemesGrid"></div>
+  </section>
+
+  <footer>
+    <p><b>YuvaVoice Civic Hub</b> — <span data-i18n="footerA"></span></p>
+    <p style="margin-top:6px" data-i18n="footerB"></p>
+  </footer>
+</div>
+
+
+</div>
+<div class="sheet-overlay" id="sheetOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" id="sheetCard"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* ================= i18n ================= */
+var I18N = {
+en:{
+ tagline:'Civic Hub · Young India', kick:'✊ Youth power, mohalla level',
+ heroA:'Your street,', heroB:'your voice.', heroC:'Fix it together.',
+ heroSub:'Pothole, garbage, a dead streetlight, water trouble — post it like a story, upvote what matters, track it till it is Fixed. Plus a voter ID guide, your MP/MLA, your rights and youth schemes — all in one place.',
+ postIssue:'Post an issue', voterGuide:'Voter ID guide', weeklyPoll:'Weekly poll',
+ statIssues:'Issues raised', statVotes:'Upvotes', statFixed:'Fixed', statSaved:'Saved by you',
+ noticeTitle:'Read this first:',
+ noticeBody:'This is the public version — your posts, upvotes, comments, saved items and poll vote are stored only in this browser (localStorage). An issue posted on one phone will not appear on another device. The feed includes a few sample posts so you can explore. Never enter Aadhaar, PAN or bank details.',
+ tabFeed:'Issue Feed', tabPoll:'Poll & Rights', tabVote:'Vote', tabReps:'My Reps', tabSchemes:'Youth Schemes',
+ feedTitle:'Mohalla Feed', feedTag:'Saved in your browser',
+ feedSub:'See a problem? Post it. Upvotes show which issue bothers the most people. Status moves forward: Raised → Seen → In Progress → Fixed.',
+ formTitle:'Post a new issue', fCategory:'Pick a category', fTitle:'Issue title',
+ fTitleHint:'Short and clear — like "Big pothole in Sector 12"',
+ fArea:'Area / place', fDesc:'Explain in detail',
+ fDescHint:'Since when, who is affected — but never Aadhaar / PAN / bank details.',
+ fName:'Your name (optional)', fSubmit:'Post it', cancel:'Cancel',
+ all:'All', savedOnly:'★ Saved',
+ cat_pothole:'Pothole', cat_garbage:'Garbage', cat_streetlight:'Streetlight',
+ cat_water:'Water', cat_park:'Park', cat_wifi:'Wi-Fi',
+ st0:'Raised', st1:'Seen', st2:'In Progress', st3:'Fixed',
+ upvote:'Upvote', comments:'Comments', save:'Save', savedBtn:'Saved',
+ advance:'Move status →', deleteBtn:'Delete', you:'You', anonymous:'Anonymous youth',
+ commentPh:'Write a comment…', commentBtn:'Send', noComments:'No comments yet — be the first voice.',
+ emptyFeed:'No issues here yet.', emptySaved:'Nothing saved yet. Tap Save on any issue to keep it here.',
+ emptyHint:'Post the first issue from your area!',
+ errFill:'Please fill the title, area and description (title at least 5 characters, description at least 10).',
+ errSensitive:'Blocked for your safety: this looks like an Aadhaar, PAN, bank or card number. Never post such details.',
+ errComment:'Write something first — and never post Aadhaar / PAN / bank details.',
+ toastPosted:'Issue posted! It is saved in this browser. 📣',
+ toastDeleted:'Issue deleted.', toastStatus:'Status updated!', toastFixed:'🎉 Marked Fixed. Mohalla wins!',
+ toastPoll:'Vote counted — saved in this browser. 🔥',
+ pollTitle:'Poll of the Week', pollTag:'Youth opinion',
+ pollSub:'One question every week. Vote, see the result — you can change your vote anytime.',
+ pollQ:'What should your city fix FIRST for young people?',
+ pollOpts:['🕳️ Pothole-free roads','💡 Streetlights in every lane','📶 Free public Wi-Fi','🌳 Parks & sports grounds'],
+ pollNote:'{n} votes shown (includes sample starter counts). Your vote is stored only in this browser.',
+ rightsTitle:'Know Your Rights', rightsTag:'Screenshot this',
+ rightsSub:'Six rights every young Indian should know — screenshot it, send it to your friends.',
+ rights:[
+  ['🗳️','Vote at 18','At 18 you can register as a voter and vote in Lok Sabha, Assembly and local elections. Your one vote counts the same as anyone else\'s.','Article 326 · ECI'],
+  ['📄','RTI — Ask the government','Any citizen can file a Right to Information request and ask a government office how public money was spent. Reply is due in 30 days.','RTI Act, 2005'],
+  ['🚨','Zero FIR','A police station cannot refuse your FIR saying "wrong area". A Zero FIR can be filed anywhere and is transferred to the right station.','BNSS · Emergency 112'],
+  ['🛒','Consumer rights','Cheated by a shop or app? You can complain free on the National Consumer Helpline 1915 and claim refund or replacement.','Consumer Protection Act, 2019'],
+  ['🎓','Free education till 14','Every child aged 6–14 has the right to free and compulsory education in a neighbourhood school. No capitation fee can be charged.','RTE Act, 2009 · Article 21A'],
+  ['⚖️','Free legal aid','If you cannot afford a lawyer, the Legal Services Authority must provide one free. Cyber fraud? Call 1930 immediately. Child in danger? Call 1098.','NALSA · Helplines 1930 / 1098']
+ ],
+ voteTitle:'Voter ID Guide', voteTag:'18+ = power',
+ voteSub:'Turned 18? Your name on the voter list is real power. Here is the full process — apply only on the official ECI portal.',
+ voteSteps:[
+  ['Check your eligibility','You must be an Indian citizen, 18+ on the qualifying date, and ordinarily resident of the constituency where you apply.'],
+  ['Fill Form 6','New voters apply with Form 6 on the official ECI portal. Name correction or address change uses Form 8.'],
+  ['Keep documents ready','Age proof (birth certificate / Class 10 marksheet), address proof (Aadhaar, bill, rent agreement) and a passport photo. Upload only on eci.gov.in.'],
+  ['Get your EPIC + e-EPIC','After verification by the BLO, your name enters the electoral roll. Download the digital e-EPIC from the ECI portal and check your polling booth before election day.']
+ ],
+ eciTitle:'Use only the official ECI portal',
+ eciBody:'Voter registration, corrections and e-EPIC download all happen on the Election Commission of India portal — eci.gov.in. Never pay any random website or agent, and never hand them your documents. Voter helpline: 1950.',
+ ageTitle:'Can I vote?', ageSub:'Enter your date of birth — we will tell you if you are eligible, or when you will be. This date is not saved anywhere.',
+ ageCheck:'Check', ageYes:'🎉 Yes! You are {age} — you can register as a voter on eci.gov.in right now.',
+ ageNo:'⏳ You are {age}. You can register when you turn 18 — around {date}. Till then, raise issues here!',
+ ageErr:'Please pick a valid date of birth.',
+ repsTitle:'My Representatives', repsTag:'Maharashtra · verified',
+ repsSub:'Verified MP and MLAs of the Thane–Navi Mumbai belt (2024 elections). When an issue is big, your voice should reach these offices.',
+ repsNote:'Your area is not listed? Do not guess your MP/MLA — check your constituency on the official ECI portal (eci.gov.in).',
+ roleMP:'MP · Lok Sabha', roleMLA:'MLA · Vidhan Sabha', verified:'✓ Verified 2024',
+ reps:[
+  ['Naresh Ganpat Mhaske','mp','Thane Lok Sabha constituency','Shiv Sena'],
+  ['Manda Vijay Mhatre','mla','Belapur Assembly constituency (151) · Navi Mumbai','Bharatiya Janata Party'],
+  ['Ganesh Ramchandra Naik','mla','Airoli Assembly constituency (150) · Navi Mumbai','Bharatiya Janata Party'],
+  ['Sanjay Mukund Kelkar','mla','Thane Assembly constituency (148)','Bharatiya Janata Party']
+ ],
+ schemesTitle:'Youth Schemes', schemesTag:'Official portals only',
+ schemesSub:'Internships, free skill training and government job search — all on official government portals. No middleman, no fees.',
+ officialPortal:'Official portal', openPortal:'Open official portal ↗',
+ schemes:[
+  ['💼','PM Internship Scheme','Internship opportunities for youth in India\'s top companies, with a monthly stipend as per current scheme rules. Apply only on the Ministry of Corporate Affairs portal.','For: youth seeking work experience','https://pminternship.mca.gov.in','pminternship.mca.gov.in'],
+  ['🛠️','Skill India Digital Hub','Free skill courses and training centres near you under Skill India / PMKVY, with recognised certificates. Register free on the official hub.','For: anyone 14+ wanting a skill','https://www.skillindiadigital.gov.in','skillindiadigital.gov.in'],
+  ['🧭','National Career Service','Government and private job listings, job fairs and free career counselling from the Ministry of Labour & Employment.','For: job seekers & students','https://www.ncs.gov.in','ncs.gov.in']
+ ],
+ footerA:'for the youth, by the youth\'s voice.',
+ footerB:'This is a community awareness app, not a government website. Do voter work only on eci.gov.in and schemes only on their official portals. Your data stays only in your browser.',
+ justNow:'just now', minsAgo:'{n} min ago', hoursAgo:'{n} hr ago', daysAgo:'{n} days ago'
+},
+hi:{
+ tagline:'सिविक हब · युवा भारत', kick:'✊ युवा शक्ति, मोहल्ला स्तर पर',
+ heroA:'अपनी गली,', heroB:'अपनी आवाज़।', heroC:'मिलकर ठीक करो।',
+ heroSub:'गड्ढा, कचरा, बंद स्ट्रीटलाइट, पानी की दिक्कत — स्टोरी की तरह पोस्ट करो, जो ज़रूरी है उसे अपवोट करो, और Fixed होने तक ट्रैक करो। साथ में वोटर ID गाइड, आपके MP/MLA, आपके अधिकार और युवा योजनाएँ — सब एक जगह।',
+ postIssue:'समस्या पोस्ट करो', voterGuide:'वोटर ID गाइड', weeklyPoll:'साप्ताहिक पोल',
+ statIssues:'उठाई गई समस्याएँ', statVotes:'अपवोट', statFixed:'ठीक हुईं', statSaved:'आपके सेव किए',
+ noticeTitle:'पहले यह समझ लो:',
+ noticeBody:'यह पब्लिक वर्शन है — आपके पोस्ट, अपवोट, कमेंट, सेव किए आइटम और पोल वोट सिर्फ़ इसी ब्राउज़र (localStorage) में सेव होते हैं। एक फ़ोन पर पोस्ट की गई समस्या दूसरे डिवाइस पर नहीं दिखेगी। फ़ीड में कुछ सैंपल पोस्ट हैं ताकि आप एक्सप्लोर कर सकें। कभी भी आधार, PAN या बैंक विवरण न डालें।',
+ tabFeed:'समस्या फ़ीड', tabPoll:'पोल और अधिकार', tabVote:'वोट', tabReps:'मेरे प्रतिनिधि', tabSchemes:'युवा योजनाएँ',
+ feedTitle:'मोहल्ला फ़ीड', feedTag:'आपके ब्राउज़र में सेव',
+ feedSub:'दिक्कत दिखे तो पोस्ट करो। अपवोट से पता चलता है किस समस्या से सबसे ज़्यादा लोग परेशान हैं। स्टेटस आगे बढ़ता है: उठाई गई → देखी गई → काम जारी → ठीक हो गई।',
+ formTitle:'नई समस्या पोस्ट करो', fCategory:'श्रेणी चुनो', fTitle:'समस्या का शीर्षक',
+ fTitleHint:'छोटा और साफ़ — जैसे "सेक्टर 12 में बड़ा गड्ढा"',
+ fArea:'इलाका / जगह', fDesc:'विस्तार से बताओ',
+ fDescHint:'कब से है, किसे दिक्कत हो रही है — पर आधार / PAN / बैंक विवरण बिल्कुल नहीं।',
+ fName:'आपका नाम (वैकल्पिक)', fSubmit:'पोस्ट करो', cancel:'रद्द करो',
+ all:'सभी', savedOnly:'★ सेव किए',
+ cat_pothole:'गड्ढा', cat_garbage:'कचरा', cat_streetlight:'स्ट्रीटलाइट',
+ cat_water:'पानी', cat_park:'पार्क', cat_wifi:'Wi-Fi',
+ st0:'उठाई गई', st1:'देखी गई', st2:'काम जारी', st3:'ठीक हो गई',
+ upvote:'अपवोट', comments:'कमेंट', save:'सेव करो', savedBtn:'सेव है',
+ advance:'स्टेटस बढ़ाओ →', deleteBtn:'हटाओ', you:'आप', anonymous:'गुमनाम युवा',
+ commentPh:'कमेंट लिखो…', commentBtn:'भेजो', noComments:'अभी कोई कमेंट नहीं — पहली आवाज़ आप बनो।',
+ emptyFeed:'यहाँ अभी कोई समस्या नहीं है।', emptySaved:'अभी कुछ सेव नहीं है। किसी समस्या पर "सेव करो" दबाओ।',
+ emptyHint:'अपने इलाके की पहली समस्या पोस्ट करो!',
+ errFill:'कृपया शीर्षक, इलाका और विवरण भरो (शीर्षक कम से कम 5 अक्षर, विवरण कम से कम 10)।',
+ errSensitive:'आपकी सुरक्षा के लिए रोका गया: यह आधार, PAN, बैंक या कार्ड नंबर जैसा लग रहा है। ऐसे विवरण कभी पोस्ट न करो।',
+ errComment:'पहले कुछ लिखो — और आधार / PAN / बैंक विवरण कभी पोस्ट न करो।',
+ toastPosted:'समस्या पोस्ट हो गई! यह इसी ब्राउज़र में सेव है। 📣',
+ toastDeleted:'समस्या हटा दी गई।', toastStatus:'स्टेटस अपडेट हो गया!', toastFixed:'🎉 ठीक हो गई! मोहल्ला जीत गया!',
+ toastPoll:'वोट गिन लिया गया — इसी ब्राउज़र में सेव है। 🔥',
+ pollTitle:'सप्ताह का पोल', pollTag:'युवाओं की राय',
+ pollSub:'हर हफ़्ते एक सवाल। वोट करो, नतीजा देखो — वोट कभी भी बदल सकते हो।',
+ pollQ:'आपके शहर को युवाओं के लिए सबसे पहले क्या ठीक करना चाहिए?',
+ pollOpts:['🕳️ गड्ढा-मुक्त सड़कें','💡 हर गली में स्ट्रीटलाइट','📶 मुफ़्त पब्लिक Wi-Fi','🌳 पार्क और खेल मैदान'],
+ pollNote:'{n} वोट दिखाए जा रहे हैं (सैंपल शुरुआती गिनती सहित)। आपका वोट सिर्फ़ इसी ब्राउज़र में रहता है।',
+ rightsTitle:'अपने अधिकार जानो', rightsTag:'स्क्रीनशॉट ले लो',
+ rightsSub:'छह अधिकार जो हर युवा भारतीय को पता होने चाहिए — स्क्रीनशॉट लो, दोस्तों को भेजो।',
+ rights:[
+  ['🗳️','18 पर वोट','18 साल पर आप मतदाता बनकर लोकसभा, विधानसभा और स्थानीय चुनावों में वोट दे सकते हैं। आपका एक वोट किसी के भी वोट के बराबर है।','अनुच्छेद 326 · ECI'],
+  ['📄','RTI — सरकार से पूछो','कोई भी नागरिक सूचना का अधिकार (RTI) लगाकर सरकारी दफ़्तर से पूछ सकता है कि सार्वजनिक पैसा कहाँ खर्च हुआ। जवाब 30 दिन में मिलना चाहिए।','RTI अधिनियम, 2005'],
+  ['🚨','ज़ीरो FIR','पुलिस स्टेशन "गलत इलाका" कहकर FIR से मना नहीं कर सकता। ज़ीरो FIR कहीं भी दर्ज होती है और सही स्टेशन भेज दी जाती है।','BNSS · आपातकाल 112'],
+  ['🛒','उपभोक्ता अधिकार','दुकान या ऐप ने ठगा? राष्ट्रीय उपभोक्ता हेल्पलाइन 1915 पर मुफ़्त शिकायत करो और रिफ़ंड या बदलाव माँगो।','उपभोक्ता संरक्षण अधिनियम, 2019'],
+  ['🎓','14 साल तक मुफ़्त शिक्षा','6–14 साल के हर बच्चे को पड़ोस के स्कूल में मुफ़्त और अनिवार्य शिक्षा का अधिकार है। कोई कैपिटेशन फ़ीस नहीं ली जा सकती।','RTE अधिनियम, 2009 · अनुच्छेद 21A'],
+  ['⚖️','मुफ़्त कानूनी मदद','वकील का खर्च न उठा सको तो विधिक सेवा प्राधिकरण मुफ़्त वकील देगा। साइबर धोखाधड़ी? तुरंत 1930 पर कॉल करो। बच्चा ख़तरे में? 1098 पर कॉल करो।','NALSA · हेल्पलाइन 1930 / 1098']
+ ],
+ voteTitle:'वोटर ID गाइड', voteTag:'18+ = शक्ति',
+ voteSub:'18 के हो गए? मतदाता सूची में नाम ही असली शक्ति है। पूरी प्रक्रिया नीचे है — आवेदन सिर्फ़ आधिकारिक ECI पोर्टल पर करो।',
+ voteSteps:[
+  ['पात्रता जाँचो','आप भारतीय नागरिक हों, निर्धारित तारीख़ पर 18+ हों, और उसी निर्वाचन क्षेत्र के सामान्य निवासी हों जहाँ आवेदन कर रहे हो।'],
+  ['फ़ॉर्म 6 भरो','नए मतदाता आधिकारिक ECI पोर्टल पर फ़ॉर्म 6 भरते हैं। नाम सुधार या पता बदलाव के लिए फ़ॉर्म 8 है।'],
+  ['दस्तावेज़ तैयार रखो','आयु प्रमाण (जन्म प्रमाणपत्र / 10वीं मार्कशीट), पता प्रमाण (आधार, बिल, किराया अनुबंध) और पासपोर्ट फ़ोटो। अपलोड सिर्फ़ eci.gov.in पर करो।'],
+  ['EPIC + e-EPIC पाओ','BLO सत्यापन के बाद नाम मतदाता सूची में आता है। ECI पोर्टल से डिजिटल e-EPIC डाउनलोड करो और चुनाव से पहले अपना मतदान केंद्र जाँच लो।']
+ ],
+ eciTitle:'सिर्फ़ आधिकारिक ECI पोर्टल इस्तेमाल करो',
+ eciBody:'मतदाता पंजीकरण, सुधार और e-EPIC डाउनलोड — सब भारत निर्वाचन आयोग के पोर्टल eci.gov.in पर होता है। किसी अनजान वेबसाइट या एजेंट को पैसे या दस्तावेज़ मत दो। मतदाता हेल्पलाइन: 1950।',
+ ageTitle:'क्या मैं वोट दे सकता/सकती हूँ?', ageSub:'अपनी जन्म तिथि डालो — हम बताएँगे तुम पात्र हो या कब होगे। यह तिथि कहीं सेव नहीं होती।',
+ ageCheck:'जाँचो', ageYes:'🎉 हाँ! तुम {age} साल के हो — अभी eci.gov.in पर मतदाता पंजीकरण कर सकते हो।',
+ ageNo:'⏳ तुम {age} साल के हो। 18 पूरे होते ही पंजीकरण कर सकोगे — लगभग {date} को। तब तक यहाँ समस्याएँ उठाओ!',
+ ageErr:'कृपया सही जन्म तिथि चुनो।',
+ repsTitle:'मेरे प्रतिनिधि', repsTag:'महाराष्ट्र · सत्यापित',
+ repsSub:'ठाणे–नवी मुंबई क्षेत्र के सत्यापित MP और MLA (2024 चुनाव)। समस्या बड़ी हो तो आवाज़ इन्हीं दफ़्तरों तक जानी चाहिए।',
+ repsNote:'आपका इलाका यहाँ नहीं है? अपने MP/MLA का नाम अंदाज़े से मत लो — आधिकारिक ECI पोर्टल (eci.gov.in) पर अपना निर्वाचन क्षेत्र जाँचो।',
+ roleMP:'MP · लोकसभा', roleMLA:'MLA · विधानसभा', verified:'✓ सत्यापित 2024',
+ reps:[
+  ['Naresh Ganpat Mhaske','mp','ठाणे लोकसभा निर्वाचन क्षेत्र','शिवसेना'],
+  ['Manda Vijay Mhatre','mla','बेलापुर विधानसभा क्षेत्र (151) · नवी मुंबई','भारतीय जनता पार्टी'],
+  ['Ganesh Ramchandra Naik','mla','ऐरोली विधानसभा क्षेत्र (150) · नवी मुंबई','भारतीय जनता पार्टी'],
+  ['Sanjay Mukund Kelkar','mla','ठाणे विधानसभा क्षेत्र (148)','भारतीय जनता पार्टी']
+ ],
+ schemesTitle:'युवा योजनाएँ', schemesTag:'सिर्फ़ आधिकारिक पोर्टल',
+ schemesSub:'इंटर्नशिप, मुफ़्त स्किल ट्रेनिंग और सरकारी नौकरी खोज — सब आधिकारिक सरकारी पोर्टलों पर। कोई बिचौलिया नहीं, कोई फ़ीस नहीं।',
+ officialPortal:'आधिकारिक पोर्टल', openPortal:'आधिकारिक पोर्टल खोलो ↗',
+ schemes:[
+  ['💼','PM इंटर्नशिप योजना','भारत की शीर्ष कंपनियों में युवाओं के लिए इंटर्नशिप, वर्तमान योजना नियमों के अनुसार मासिक स्टाइपेंड के साथ। आवेदन सिर्फ़ कॉर्पोरेट कार्य मंत्रालय के पोर्टल पर करो।','किसके लिए: कार्य अनुभव चाहने वाले युवा','https://pminternship.mca.gov.in','pminternship.mca.gov.in'],
+  ['🛠️','Skill India Digital Hub','Skill India / PMKVY के तहत मुफ़्त स्किल कोर्स और आपके पास के ट्रेनिंग सेंटर, मान्यता प्राप्त प्रमाणपत्र के साथ। आधिकारिक हब पर मुफ़्त पंजीकरण करो।','किसके लिए: स्किल सीखने वाले 14+ सभी','https://www.skillindiadigital.gov.in','skillindiadigital.gov.in'],
+  ['🧭','National Career Service','श्रम एवं रोज़गार मंत्रालय की ओर से सरकारी व निजी नौकरियाँ, जॉब फ़ेयर और मुफ़्त करियर मार्गदर्शन।','किसके लिए: नौकरी खोजने वाले व छात्र','https://www.ncs.gov.in','ncs.gov.in']
+ ],
+ footerA:'युवाओं के लिए, युवाओं की आवाज़।',
+ footerB:'यह एक सामुदायिक जागरूकता ऐप है, सरकारी वेबसाइट नहीं। वोटर काम सिर्फ़ eci.gov.in पर और योजनाएँ सिर्फ़ उनके आधिकारिक पोर्टलों पर करो। आपका डेटा सिर्फ़ आपके ब्राउज़र में रहता है।',
+ justNow:'अभी-अभी', minsAgo:'{n} मिनट पहले', hoursAgo:'{n} घंटे पहले', daysAgo:'{n} दिन पहले'
+},
+hinglish:{
+ tagline:'Civic Hub · Young India', kick:'✊ Youth power, mohalla level',
+ heroA:'Apni gali,', heroB:'apni awaaz.', heroC:'Fix it together.',
+ heroSub:'Pothole, kachra, band streetlight, paani ki dikkat — story ki tarah post karo, jo important hai use upvote karo, Fixed hone tak track karo. Saath mein voter ID guide, tumhare MP/MLA, tumhare rights aur youth schemes — sab ek jagah.',
+ postIssue:'Issue post karo', voterGuide:'Voter ID guide', weeklyPoll:'Weekly poll',
+ statIssues:'Issues raised', statVotes:'Upvotes', statFixed:'Fixed', statSaved:'Tumhare saved',
+ noticeTitle:'Pehle ye samajh lo:',
+ noticeBody:'Ye public version hai — tumhare posts, upvotes, comments, saved items aur poll vote sirf isi browser (localStorage) mein save hote hain. Ek phone pe post kiya issue dusre phone pe nahi dikhega. Feed mein kuch sample posts hain taaki tum explore kar sako. Kabhi bhi Aadhaar, PAN ya bank details mat daalo.',
+ tabFeed:'Issue Feed', tabPoll:'Poll & Rights', tabVote:'Vote', tabReps:'My Reps', tabSchemes:'Youth Schemes',
+ feedTitle:'Mohalla Feed', feedTag:'Tumhare browser mein saved',
+ feedSub:'Jo dikkat dikhe, post karo. Upvote se pata chalta hai kis issue pe sabse zyada log pareshan hain. Status aage badhta hai: Raised → Seen → In Progress → Fixed.',
+ formTitle:'Naya issue post karo', fCategory:'Category chuno', fTitle:'Issue ka title',
+ fTitleHint:'Short aur clear — jaise "Sector 12 mein bada pothole"',
+ fArea:'Area / jagah', fDesc:'Detail mein batao',
+ fDescHint:'Kab se hai, kisko dikkat ho rahi hai — par Aadhaar / PAN / bank details bilkul nahi.',
+ fName:'Tumhara naam (optional)', fSubmit:'Post karo', cancel:'Cancel',
+ all:'Sab', savedOnly:'★ Saved',
+ cat_pothole:'Pothole', cat_garbage:'Kachra', cat_streetlight:'Streetlight',
+ cat_water:'Paani', cat_park:'Park', cat_wifi:'Wi-Fi',
+ st0:'Raised', st1:'Seen', st2:'In Progress', st3:'Fixed',
+ upvote:'Upvote', comments:'Comments', save:'Save karo', savedBtn:'Saved hai',
+ advance:'Status badhao →', deleteBtn:'Delete', you:'Tum', anonymous:'Anonymous youth',
+ commentPh:'Comment likho…', commentBtn:'Bhejo', noComments:'Abhi koi comment nahi — pehli awaaz tum bano.',
+ emptyFeed:'Yahan abhi koi issue nahi hai.', emptySaved:'Abhi kuch saved nahi hai. Kisi issue pe Save dabao.',
+ emptyHint:'Apne area ka pehla issue post karo!',
+ errFill:'Title, area aur description bharo (title kam se kam 5 characters, description kam se kam 10).',
+ errSensitive:'Tumhari safety ke liye block kiya: ye Aadhaar, PAN, bank ya card number jaisa lag raha hai. Aisi details kabhi post mat karo.',
+ errComment:'Pehle kuch likho — aur Aadhaar / PAN / bank details kabhi post mat karo.',
+ toastPosted:'Issue post ho gaya! Ye isi browser mein saved hai. 📣',
+ toastDeleted:'Issue delete ho gaya.', toastStatus:'Status update ho gaya!', toastFixed:'🎉 Fixed ho gaya! Mohalla jeet gaya!',
+ toastPoll:'Vote count ho gaya — isi browser mein saved hai. 🔥',
+ pollTitle:'Poll of the Week', pollTag:'Youth ki raay',
+ pollSub:'Har hafte ek sawaal. Vote karo, result dekho — vote kabhi bhi badal sakte ho.',
+ pollQ:'Tumhare sheher ko youth ke liye sabse pehle kya fix karna chahiye?',
+ pollOpts:['🕳️ Pothole-free roads','💡 Har gali mein streetlight','📶 Free public Wi-Fi','🌳 Parks & sports grounds'],
+ pollNote:'{n} votes dikh rahe hain (sample starter counts ke saath). Tumhara vote sirf isi browser mein rehta hai.',
+ rightsTitle:'Know Your Rights', rightsTag:'Screenshot le lo',
+ rightsSub:'6 rights jo har young Indian ko pata hone chahiye — screenshot lo, doston ko bhejo.',
+ rights:[
+  ['🗳️','18 pe vote','18 saal pe tum voter ban ke Lok Sabha, Assembly aur local elections mein vote de sakte ho. Tumhara ek vote kisi ke bhi vote ke barabar hai.','Article 326 · ECI'],
+  ['📄','RTI — sarkar se poochho','Koi bhi citizen RTI laga ke sarkari office se poochh sakta hai ki public paisa kahan kharch hua. Jawaab 30 din mein milna chahiye.','RTI Act, 2005'],
+  ['🚨','Zero FIR','Police station "galat area" bol ke FIR se mana nahi kar sakta. Zero FIR kahin bhi file hoti hai aur sahi station bhej di jaati hai.','BNSS · Emergency 112'],
+  ['🛒','Consumer rights','Dukaan ya app ne thaga? National Consumer Helpline 1915 pe free complaint karo aur refund ya replacement maango.','Consumer Protection Act, 2019'],
+  ['🎓','14 saal tak free education','6–14 saal ke har bacche ko paas ke school mein free aur compulsory education ka haq hai. Koi capitation fees nahi li ja sakti.','RTE Act, 2009 · Article 21A'],
+  ['⚖️','Free legal aid','Lawyer ka kharcha nahi utha sakte to Legal Services Authority free lawyer degi. Cyber fraud? Turant 1930 pe call karo. Baccha khatre mein? 1098 pe call karo.','NALSA · Helplines 1930 / 1098']
+ ],
+ voteTitle:'Voter ID Guide', voteTag:'18+ = power',
+ voteSub:'18 ke ho gaye? Voter list mein naam hi asli power hai. Poora process neeche hai — apply sirf official ECI portal pe karo.',
+ voteSteps:[
+  ['Eligibility check karo','Tum Indian citizen ho, qualifying date pe 18+ ho, aur usi constituency ke resident ho jahan apply kar rahe ho.'],
+  ['Form 6 bharo','Naye voters official ECI portal pe Form 6 bharte hain. Naam correction ya address change ke liye Form 8 hai.'],
+  ['Documents ready rakho','Age proof (birth certificate / Class 10 marksheet), address proof (Aadhaar, bill, rent agreement) aur passport photo. Upload sirf eci.gov.in pe karo.'],
+  ['EPIC + e-EPIC pao','BLO verification ke baad naam voter list mein aata hai. ECI portal se digital e-EPIC download karo aur election se pehle apna booth check kar lo.']
+ ],
+ eciTitle:'Sirf official ECI portal use karo',
+ eciBody:'Voter registration, correction aur e-EPIC download — sab Election Commission of India ke portal eci.gov.in pe hota hai. Kisi random website ya agent ko paise ya documents mat do. Voter helpline: 1950.',
+ ageTitle:'Main vote de sakta/sakti hoon?', ageSub:'Apni date of birth daalo — hum batayenge tum eligible ho ya kab hoge. Ye date kahin save nahi hoti.',
+ ageCheck:'Check karo', ageYes:'🎉 Haan! Tum {age} saal ke ho — abhi eci.gov.in pe voter registration kar sakte ho.',
+ ageNo:'⏳ Tum {age} saal ke ho. 18 poore hote hi registration kar sakoge — lagbhag {date} ko. Tab tak yahan issues uthao!',
+ ageErr:'Sahi date of birth chuno.',
+ repsTitle:'My Representatives', repsTag:'Maharashtra · verified',
+ repsSub:'Thane–Navi Mumbai belt ke verified MP aur MLAs (2024 elections). Issue bada ho to awaaz inhi offices tak jaani chahiye.',
+ repsNote:'Tumhara area yahan nahi hai? Apne MP/MLA ka naam guess mat karo — official ECI portal (eci.gov.in) pe apna constituency check karo.',
+ roleMP:'MP · Lok Sabha', roleMLA:'MLA · Vidhan Sabha', verified:'✓ Verified 2024',
+ reps:[
+  ['Naresh Ganpat Mhaske','mp','Thane Lok Sabha constituency','Shiv Sena'],
+  ['Manda Vijay Mhatre','mla','Belapur Assembly constituency (151) · Navi Mumbai','Bharatiya Janata Party'],
+  ['Ganesh Ramchandra Naik','mla','Airoli Assembly constituency (150) · Navi Mumbai','Bharatiya Janata Party'],
+  ['Sanjay Mukund Kelkar','mla','Thane Assembly constituency (148)','Bharatiya Janata Party']
+ ],
+ schemesTitle:'Youth Schemes', schemesTag:'Official portals only',
+ schemesSub:'Internship, free skill training aur sarkari job search — sab official government portals pe. Koi middleman nahi, koi fees nahi.',
+ officialPortal:'Official portal', openPortal:'Official portal kholo ↗',
+ schemes:[
+  ['💼','PM Internship Scheme','India ki top companies mein youth ke liye internship, current scheme rules ke hisaab se monthly stipend ke saath. Apply sirf Ministry of Corporate Affairs ke portal pe karo.','Kiske liye: work experience chahne wale youth','https://pminternship.mca.gov.in','pminternship.mca.gov.in'],
+  ['🛠️','Skill India Digital Hub','Skill India / PMKVY ke under free skill courses aur tumhare paas ke training centres, recognised certificate ke saath. Official hub pe free register karo.','Kiske liye: skill seekhne wale 14+ sab','https://www.skillindiadigital.gov.in','skillindiadigital.gov.in'],
+  ['🧭','National Career Service','Ministry of Labour & Employment ki taraf se sarkari aur private jobs, job fairs aur free career counselling.','Kiske liye: job seekers & students','https://www.ncs.gov.in','ncs.gov.in']
+ ],
+ footerA:'youth ke liye, youth ki awaaz.',
+ footerB:'Ye ek community awareness app hai, sarkari website nahi. Voter kaam sirf eci.gov.in pe aur schemes sirf unke official portals pe karo. Tumhara data sirf tumhare browser mein rehta hai.',
+ justNow:'abhi-abhi', minsAgo:'{n} min pehle', hoursAgo:'{n} ghante pehle', daysAgo:'{n} din pehle'
+},
+mr:{
+ tagline:'सिव्हिक हब · युवा भारत', kick:'✊ युवा शक्ती, मोहल्ला पातळीवर',
+ heroA:'आपली गल्ली,', heroB:'आपला आवाज.', heroC:'एकत्र दुरुस्त करूया.',
+ heroSub:'खड्डा, कचरा, बंद स्ट्रीटलाइट, पाण्याची अडचण — स्टोरीसारखं पोस्ट करा, जे महत्त्वाचं आहे त्याला अपवोट करा, आणि Fixed होईपर्यंत ट्रॅक करा. सोबत वोटर ID मार्गदर्शक, तुमचे MP/MLA, तुमचे हक्क आणि युवा योजना — सगळं एकाच ठिकाणी.',
+ postIssue:'समस्या पोस्ट करा', voterGuide:'वोटर ID मार्गदर्शक', weeklyPoll:'आठवड्याचा पोल',
+ statIssues:'मांडलेल्या समस्या', statVotes:'अपवोट', statFixed:'दुरुस्त झाल्या', statSaved:'तुम्ही सेव्ह केलेले',
+ noticeTitle:'आधी हे समजून घ्या:',
+ noticeBody:'ही पब्लिक आवृत्ती आहे — तुमचे पोस्ट, अपवोट, कमेंट, सेव्ह केलेले आयटम आणि पोल वोट फक्त याच ब्राउझरमध्ये (localStorage) सेव्ह होतात. एका फोनवर पोस्ट केलेली समस्या दुसऱ्या डिव्हाइसवर दिसणार नाही. फीडमध्ये काही सँपल पोस्ट आहेत जेणेकरून तुम्ही एक्सप्लोर करू शकता. कधीही आधार, PAN किंवा बँक तपशील टाकू नका.',
+ tabFeed:'समस्या फीड', tabPoll:'पोल आणि हक्क', tabVote:'वोट', tabReps:'माझे प्रतिनिधी', tabSchemes:'युवा योजना',
+ feedTitle:'मोहल्ला फीड', feedTag:'तुमच्या ब्राउझरमध्ये सेव्ह',
+ feedSub:'अडचण दिसली तर पोस्ट करा. अपवोटवरून कळतं कोणत्या समस्येने सर्वाधिक लोक त्रस्त आहेत. स्टेटस पुढे जातं: मांडली → पाहिली → काम सुरू → दुरुस्त झाली.',
+ formTitle:'नवीन समस्या पोस्ट करा', fCategory:'श्रेणी निवडा', fTitle:'समस्येचं शीर्षक',
+ fTitleHint:'लहान आणि स्पष्ट — जसं "सेक्टर 12 मध्ये मोठा खड्डा"',
+ fArea:'परिसर / ठिकाण', fDesc:'तपशीलात सांगा',
+ fDescHint:'कधीपासून आहे, कोणाला त्रास होतोय — पण आधार / PAN / बँक तपशील अजिबात नाही.',
+ fName:'तुमचं नाव (ऐच्छिक)', fSubmit:'पोस्ट करा', cancel:'रद्द करा',
+ all:'सर्व', savedOnly:'★ सेव्ह केलेले',
+ cat_pothole:'खड्डा', cat_garbage:'कचरा', cat_streetlight:'स्ट्रीटलाइट',
+ cat_water:'पाणी', cat_park:'पार्क', cat_wifi:'Wi-Fi',
+ st0:'मांडली', st1:'पाहिली', st2:'काम सुरू', st3:'दुरुस्त झाली',
+ upvote:'अपवोट', comments:'कमेंट', save:'सेव्ह करा', savedBtn:'सेव्ह आहे',
+ advance:'स्टेटस वाढवा →', deleteBtn:'हटवा', you:'तुम्ही', anonymous:'अनामिक युवा',
+ commentPh:'कमेंट लिहा…', commentBtn:'पाठवा', noComments:'अजून कमेंट नाही — पहिला आवाज तुम्ही व्हा.',
+ emptyFeed:'इथे अजून समस्या नाहीत.', emptySaved:'अजून काही सेव्ह नाही. एखाद्या समस्येवर "सेव्ह करा" दाबा.',
+ emptyHint:'तुमच्या परिसराची पहिली समस्या पोस्ट करा!',
+ errFill:'कृपया शीर्षक, परिसर आणि तपशील भरा (शीर्षक किमान 5 अक्षरं, तपशील किमान 10).',
+ errSensitive:'तुमच्या सुरक्षेसाठी रोखलं: हे आधार, PAN, बँक किंवा कार्ड नंबरसारखं दिसतंय. असे तपशील कधीही पोस्ट करू नका.',
+ errComment:'आधी काहीतरी लिहा — आणि आधार / PAN / बँक तपशील कधीही पोस्ट करू नका.',
+ toastPosted:'समस्या पोस्ट झाली! ही याच ब्राउझरमध्ये सेव्ह आहे. 📣',
+ toastDeleted:'समस्या हटवली.', toastStatus:'स्टेटस अपडेट झालं!', toastFixed:'🎉 दुरुस्त झाली! मोहल्ला जिंकला!',
+ toastPoll:'वोट मोजलं गेलं — याच ब्राउझरमध्ये सेव्ह आहे. 🔥',
+ pollTitle:'आठवड्याचा पोल', pollTag:'युवांची मतं',
+ pollSub:'दर आठवड्याला एक प्रश्न. वोट करा, निकाल पहा — वोट कधीही बदलू शकता.',
+ pollQ:'तुमच्या शहराने युवांसाठी सर्वात आधी काय दुरुस्त करावं?',
+ pollOpts:['🕳️ खड्डेमुक्त रस्ते','💡 प्रत्येक गल्लीत स्ट्रीटलाइट','📶 मोफत पब्लिक Wi-Fi','🌳 पार्क आणि क्रीडांगणं'],
+ pollNote:'{n} वोट दाखवले जात आहेत (सँपल सुरुवातीच्या मोजणीसह). तुमचं वोट फक्त याच ब्राउझरमध्ये राहतं.',
+ rightsTitle:'तुमचे हक्क जाणून घ्या', rightsTag:'स्क्रीनशॉट घ्या',
+ rightsSub:'सहा हक्क जे प्रत्येक तरुण भारतीयाला माहीत असावेत — स्क्रीनशॉट घ्या, मित्रांना पाठवा.',
+ rights:[
+  ['🗳️','18 वर वोट','18 वर्षांवर तुम्ही मतदार बनून लोकसभा, विधानसभा आणि स्थानिक निवडणुकांमध्ये वोट देऊ शकता. तुमचं एक वोट कोणाच्याही वोटइतकंच आहे.','कलम 326 · ECI'],
+  ['📄','RTI — सरकारला विचारा','कोणताही नागरिक माहितीचा अधिकार (RTI) लावून सरकारी कार्यालयाला विचारू शकतो की सार्वजनिक पैसा कुठे खर्च झाला. उत्तर 30 दिवसांत मिळायला हवं.','RTI अधिनियम, 2005'],
+  ['🚨','झिरो FIR','पोलीस ठाणं "चुकीचा परिसर" म्हणून FIR नाकारू शकत नाही. झिरो FIR कुठेही नोंदवता येते आणि योग्य ठाण्याकडे पाठवली जाते.','BNSS · आपत्कालीन 112'],
+  ['🛒','ग्राहक हक्क','दुकान किंवा अॅपने फसवलं? राष्ट्रीय ग्राहक हेल्पलाइन 1915 वर मोफत तक्रार करा आणि रिफंड किंवा बदल मागा.','ग्राहक संरक्षण अधिनियम, 2019'],
+  ['🎓','14 वर्षांपर्यंत मोफत शिक्षण','6–14 वर्षांच्या प्रत्येक मुलाला जवळच्या शाळेत मोफत व सक्तीच्या शिक्षणाचा हक्क आहे. कोणतीही कॅपिटेशन फी घेता येत नाही.','RTE अधिनियम, 2009 · कलम 21A'],
+  ['⚖️','मोफत कायदेशीर मदत','वकिलाचा खर्च परवडत नसेल तर विधी सेवा प्राधिकरण मोफत वकील देईल. सायबर फसवणूक? लगेच 1930 वर कॉल करा. मूल धोक्यात? 1098 वर कॉल करा.','NALSA · हेल्पलाइन 1930 / 1098']
+ ],
+ voteTitle:'वोटर ID मार्गदर्शक', voteTag:'18+ = शक्ती',
+ voteSub:'18 पूर्ण झाले? मतदार यादीत नाव हीच खरी शक्ती आहे. संपूर्ण प्रक्रिया खाली आहे — अर्ज फक्त अधिकृत ECI पोर्टलवर करा.',
+ voteSteps:[
+  ['पात्रता तपासा','तुम्ही भारतीय नागरिक असावं, पात्रता तारखेला 18+ असावं, आणि ज्या मतदारसंघात अर्ज करता तिथले सामान्य रहिवासी असावं.'],
+  ['फॉर्म 6 भरा','नवीन मतदार अधिकृत ECI पोर्टलवर फॉर्म 6 भरतात. नाव दुरुस्ती किंवा पत्ता बदलासाठी फॉर्म 8 आहे.'],
+  ['कागदपत्रं तयार ठेवा','वयाचा पुरावा (जन्म प्रमाणपत्र / 10वी मार्कशीट), पत्त्याचा पुरावा (आधार, बिल, भाडेकरार) आणि पासपोर्ट फोटो. अपलोड फक्त eci.gov.in वर करा.'],
+  ['EPIC + e-EPIC मिळवा','BLO पडताळणीनंतर नाव मतदार यादीत येतं. ECI पोर्टलवरून डिजिटल e-EPIC डाउनलोड करा आणि निवडणुकीआधी तुमचं मतदान केंद्र तपासा.']
+ ],
+ eciTitle:'फक्त अधिकृत ECI पोर्टल वापरा',
+ eciBody:'मतदार नोंदणी, दुरुस्त्या आणि e-EPIC डाउनलोड — सगळं भारत निवडणूक आयोगाच्या पोर्टल eci.gov.in वर होतं. कोणत्याही अनोळखी वेबसाइट किंवा एजंटला पैसे किंवा कागदपत्रं देऊ नका. मतदार हेल्पलाइन: 1950.',
+ ageTitle:'मी वोट देऊ शकतो/शकते का?', ageSub:'तुमची जन्मतारीख टाका — आम्ही सांगू तुम्ही पात्र आहात का किंवा कधी व्हाल. ही तारीख कुठेही सेव्ह होत नाही.',
+ ageCheck:'तपासा', ageYes:'🎉 हो! तुम्ही {age} वर्षांचे आहात — आत्ताच eci.gov.in वर मतदार नोंदणी करू शकता.',
+ ageNo:'⏳ तुम्ही {age} वर्षांचे आहात. 18 पूर्ण होताच नोंदणी करू शकाल — सुमारे {date} ला. तोपर्यंत इथे समस्या मांडा!',
+ ageErr:'कृपया बरोबर जन्मतारीख निवडा.',
+ repsTitle:'माझे प्रतिनिधी', repsTag:'महाराष्ट्र · सत्यापित',
+ repsSub:'ठाणे–नवी मुंबई परिसराचे सत्यापित MP आणि MLA (2024 निवडणुका). समस्या मोठी असेल तर आवाज याच कार्यालयांपर्यंत पोहोचायला हवा.',
+ repsNote:'तुमचा परिसर इथे नाही? तुमच्या MP/MLA चं नाव अंदाजाने घेऊ नका — अधिकृत ECI पोर्टलवर (eci.gov.in) तुमचा मतदारसंघ तपासा.',
+ roleMP:'MP · लोकसभा', roleMLA:'MLA · विधानसभा', verified:'✓ सत्यापित 2024',
+ reps:[
+  ['Naresh Ganpat Mhaske','mp','ठाणे लोकसभा मतदारसंघ','शिवसेना'],
+  ['Manda Vijay Mhatre','mla','बेलापूर विधानसभा मतदारसंघ (151) · नवी मुंबई','भारतीय जनता पक्ष'],
+  ['Ganesh Ramchandra Naik','mla','ऐरोली विधानसभा मतदारसंघ (150) · नवी मुंबई','भारतीय जनता पक्ष'],
+  ['Sanjay Mukund Kelkar','mla','ठाणे विधानसभा मतदारसंघ (148)','भारतीय जनता पक्ष']
+ ],
+ schemesTitle:'युवा योजना', schemesTag:'फक्त अधिकृत पोर्टल',
+ schemesSub:'इंटर्नशिप, मोफत स्किल ट्रेनिंग आणि सरकारी नोकरी शोध — सगळं अधिकृत सरकारी पोर्टलवर. कोणताही मध्यस्थ नाही, कोणतीही फी नाही.',
+ officialPortal:'अधिकृत पोर्टल', openPortal:'अधिकृत पोर्टल उघडा ↗',
+ schemes:[
+  ['💼','PM इंटर्नशिप योजना','भारतातील आघाडीच्या कंपन्यांमध्ये युवांसाठी इंटर्नशिप, सध्याच्या योजना नियमांनुसार मासिक स्टायपेंडसह. अर्ज फक्त कॉर्पोरेट व्यवहार मंत्रालयाच्या पोर्टलवर करा.','कोणासाठी: कामाचा अनुभव हवा असलेले युवा','https://pminternship.mca.gov.in','pminternship.mca.gov.in'],
+  ['🛠️','Skill India Digital Hub','Skill India / PMKVY अंतर्गत मोफत स्किल कोर्स आणि तुमच्या जवळची ट्रेनिंग केंद्रं, मान्यताप्राप्त प्रमाणपत्रासह. अधिकृत हबवर मोफत नोंदणी करा.','कोणासाठी: स्किल शिकणारे 14+ सर्व','https://www.skillindiadigital.gov.in','skillindiadigital.gov.in'],
+  ['🧭','National Career Service','कामगार व रोजगार मंत्रालयातर्फे सरकारी व खासगी नोकऱ्या, जॉब फेअर आणि मोफत करिअर मार्गदर्शन.','कोणासाठी: नोकरी शोधणारे व विद्यार्थी','https://www.ncs.gov.in','ncs.gov.in']
+ ],
+ footerA:'युवांसाठी, युवांचा आवाज.',
+ footerB:'ही एक सामुदायिक जागरूकता अॅप आहे, सरकारी वेबसाइट नाही. वोटर काम फक्त eci.gov.in वर आणि योजना फक्त त्यांच्या अधिकृत पोर्टलवर करा. तुमचा डेटा फक्त तुमच्या ब्राउझरमध्ये राहतो.',
+ justNow:'आत्ताच', minsAgo:'{n} मिनिटांपूर्वी', hoursAgo:'{n} तासांपूर्वी', daysAgo:'{n} दिवसांपूर्वी'
+}
+};
+
+
+/* flagship i18n extras */
+var I18N_X={
+en:{authTitle:'Welcome, changemaker!',authSub:'Login to your own profile — your issues, saved posts and votes stay separate from everyone else on this device.',login:'Login',signup:'Sign up',displayName:'Display name',password:'Password',nameHint:'2–30 characters. This name shows on your posts.',passHint:'At least 6 characters. Stored only as a salted hash — never plain text.',loginBtn:'Login →',signupBtn:'Create profile →',logout:'Logout',switchProfile:'Switch profile',hello:'Welcome',errName:'Enter a display name (2–30 characters, letters/numbers/spaces).',errPass:'Password must be at least 6 characters.',errExists:'This profile already exists on this device — switch to Login.',errNoProfile:'No profile with this name on this device — switch to Sign up.',errWrong:'Wrong password. {n} attempt(s) left before a 15-minute lockout.',errLocked:'🔒 Locked for safety. Try again in {time}.',errHash:'Secure hashing is not available in this browser context. Open the site over HTTPS.',searchPh:'🔍 Search issues, areas…',allCities:'🌆 All cities',escalate:'🏛️ Escalate to Govt',share:'↗ Share',viewDetails:'View details',copyComplaint:'📋 Copy complaint text',copied:'Copied! 📋',copyFailed:'Copy failed — long-press the text to copy.',shareTitle:'Spread this awaaz 📣',copyLink:'🔗 Copy link',instagram:'📸 Instagram (copy caption)',escalateTitle:'Escalate to Government 🏛️',escalateSub:'Copy this ready complaint and paste it on an official portal:',cpgrams:'CPGRAMS — Central Government',cpgramsSub:'pgportal.gov.in · for central govt departments',aaple:'Aaple Sarkar — Maharashtra',aapleSub:'grievances.maharashtra.gov.in · for Maharashtra state issues',detailBy:'Posted by'},
+hi:{authTitle:'स्वागत है, बदलाव लाने वाले!',authSub:'अपनी प्रोफ़ाइल में लॉगिन करो — आपकी समस्याएँ, सेव पोस्ट और वोट इस डिवाइस पर सबसे अलग रहेंगे।',login:'लॉगिन',signup:'साइन अप',displayName:'प्रदर्शन नाम',password:'पासवर्ड',nameHint:'2–30 अक्षर। यही नाम आपके पोस्ट पर दिखेगा।',passHint:'कम से कम 6 अक्षर। सिर्फ़ salted hash में सेव होता है — plain text कभी नहीं।',loginBtn:'लॉगिन करो →',signupBtn:'प्रोफ़ाइल बनाओ →',logout:'लॉगआउट',switchProfile:'प्रोफ़ाइल बदलो',hello:'स्वागत है',errName:'प्रदर्शन नाम डालो (2–30 अक्षर)।',errPass:'पासवर्ड कम से कम 6 अक्षर का हो।',errExists:'यह प्रोफ़ाइल इस डिवाइस पर पहले से है — लॉगिन करो।',errNoProfile:'इस नाम की प्रोफ़ाइल इस डिवाइस पर नहीं है — साइन अप करो।',errWrong:'गलत पासवर्ड। 15-मिनट लॉकआउट से पहले {n} प्रयास बचे हैं।',errLocked:'🔒 सुरक्षा के लिए लॉक है। {time} बाद फिर कोशिश करो।',errHash:'इस ब्राउज़र में secure hashing उपलब्ध नहीं है। साइट HTTPS पर खोलो।',searchPh:'🔍 समस्या, इलाका खोजो…',allCities:'🌆 सभी शहर',escalate:'🏛️ सरकार तक पहुँचाओ',share:'↗ शेयर करो',viewDetails:'विवरण देखो',copyComplaint:'📋 शिकायत कॉपी करो',copied:'कॉपी हो गया! 📋',copyFailed:'कॉपी नहीं हुआ — टेक्स्ट दबाकर कॉपी करो।',shareTitle:'यह आवाज़ फैलाओ 📣',copyLink:'🔗 लिंक कॉपी करो',instagram:'📸 Instagram (कैप्शन कॉपी)',escalateTitle:'सरकार तक पहुँचाओ 🏛️',escalateSub:'यह तैयार शिकायत कॉपी करके आधिकारिक पोर्टल पर पेस्ट करो:',cpgrams:'CPGRAMS — केंद्र सरकार',cpgramsSub:'pgportal.gov.in · केंद्र सरकार के विभागों के लिए',aaple:'आपले सरकार — महाराष्ट्र',aapleSub:'grievances.maharashtra.gov.in · महाराष्ट्र राज्य के मुद्दों के लिए',detailBy:'पोस्ट किया'},
+hinglish:{authTitle:'Welcome, changemaker!',authSub:'Apni profile mein login karo — tumhare issues, saved posts aur votes is device pe sabse alag rahenge, mix nahi honge.',login:'Login',signup:'Sign up',displayName:'Display name',password:'Password',nameHint:'2–30 characters. Yahi naam tumhare posts pe dikhega.',passHint:'Kam se kam 6 characters. Sirf salted hash mein save hota hai — plain text kabhi nahi.',loginBtn:'Login karo →',signupBtn:'Profile banao →',logout:'Logout',switchProfile:'Profile switch karo',hello:'Welcome',errName:'Display name daalo (2–30 characters).',errPass:'Password kam se kam 6 characters ka ho.',errExists:'Ye profile is device pe pehle se hai — Login karo.',errNoProfile:'Is naam ki profile is device pe nahi hai — Sign up karo.',errWrong:'Galat password. 15-minute lockout se pehle {n} attempt(s) bache hain.',errLocked:'🔒 Safety ke liye locked hai. {time} baad phir try karo.',errHash:'Is browser mein secure hashing available nahi hai. Site HTTPS pe kholo.',searchPh:'🔍 Issue, area search karo…',allCities:'🌆 Saare sheher',escalate:'🏛️ Escalate to Govt',share:'↗ Share karo',viewDetails:'Details dekho',copyComplaint:'📋 Complaint copy karo',copied:'Copy ho gaya! 📋',copyFailed:'Copy nahi hua — text long-press karke copy karo.',shareTitle:'Ye awaaz phailao 📣',copyLink:'🔗 Link copy karo',instagram:'📸 Instagram (caption copy)',escalateTitle:'Escalate to Government 🏛️',escalateSub:'Ye ready complaint copy karke official portal pe paste karo:',cpgrams:'CPGRAMS — Central Government',cpgramsSub:'pgportal.gov.in · central govt departments ke liye',aaple:'Aaple Sarkar — Maharashtra',aapleSub:'grievances.maharashtra.gov.in · Maharashtra state issues ke liye',detailBy:'Posted by'},
+mr:{authTitle:'स्वागत आहे, बदल घडवणाऱ्या!',authSub:'तुमच्या प्रोफाइलमध्ये लॉगिन करा — तुमच्या समस्या, सेव्ह पोस्ट आणि वोट या डिव्हाइसवर सर्वांपासून वेगळे राहतील.',login:'लॉगिन',signup:'साइन अप',displayName:'प्रदर्शन नाव',password:'पासवर्ड',nameHint:'2–30 अक्षरं. हेच नाव तुमच्या पोस्टवर दिसेल.',passHint:'किमान 6 अक्षरं. फक्त salted hash मध्ये सेव्ह होतो — plain text कधीच नाही.',loginBtn:'लॉगिन करा →',signupBtn:'प्रोफाइल बनवा →',logout:'लॉगआउट',switchProfile:'प्रोफाइल बदला',hello:'स्वागत आहे',errName:'प्रदर्शन नाव टाका (2–30 अक्षरं).',errPass:'पासवर्ड किमान 6 अक्षरांचा असावा.',errExists:'ही प्रोफाइल या डिव्हाइसवर आधीच आहे — लॉगिन करा.',errNoProfile:'या नावाची प्रोफाइल या डिव्हाइसवर नाही — साइन अप करा.',errWrong:'चुकीचा पासवर्ड. 15-मिनिट लॉकआउटआधी {n} प्रयत्न शिल्लक आहेत.',errLocked:'🔒 सुरक्षेसाठी लॉक आहे. {time} नंतर पुन्हा प्रयत्न करा.',errHash:'या ब्राउझरमध्ये secure hashing उपलब्ध नाही. साइट HTTPS वर उघडा.',searchPh:'🔍 समस्या, परिसर शोधा…',allCities:'🌆 सर्व शहरं',escalate:'🏛️ सरकारपर्यंत पोहोचवा',share:'↗ शेअर करा',viewDetails:'तपशील पहा',copyComplaint:'📋 तक्रार कॉपी करा',copied:'कॉपी झालं! 📋',copyFailed:'कॉपी झालं नाही — टेक्स्ट दाबून कॉपी करा.',shareTitle:'हा आवाज पसरवा 📣',copyLink:'🔗 लिंक कॉपी करा',instagram:'📸 Instagram (कॅप्शन कॉपी)',escalateTitle:'सरकारपर्यंत पोहोचवा 🏛️',escalateSub:'ही तयार तक्रार कॉपी करून अधिकृत पोर्टलवर पेस्ट करा:',cpgrams:'CPGRAMS — केंद्र सरकार',cpgramsSub:'pgportal.gov.in · केंद्र सरकारच्या विभागांसाठी',aaple:'आपले सरकार — महाराष्ट्र',aapleSub:'grievances.maharashtra.gov.in · महाराष्ट्र राज्याच्या मुद्द्यांसाठी',detailBy:'पोस्ट केलं'}
+};
+Object.keys(I18N_X).forEach(function(k){ Object.assign(I18N[k], I18N_X[k]); });
+
+/* ================= state ================= */
+var CATS = [
+ {id:'pothole', icon:'🕳️', color:'#FFD23F'},
+ {id:'garbage', icon:'🗑️', color:'#9BE15D'},
+ {id:'streetlight', icon:'💡', color:'#FFE9A8'},
+ {id:'water', icon:'💧', color:'#4CC9F0'},
+ {id:'park', icon:'🌳', color:'#B8F1CC'},
+ {id:'wifi', icon:'📶', color:'#E4DEFF'}
+];
+var STATUS_COLORS = ['#FFD23F','#4CC9F0','#FF8A3D','#22C3AA'];
+var POLL_BASE = [412, 356, 289, 203];
+
+function seedPosts(){
+  var now = Date.now();
+  return [
+   {id:'s1',cat:'pothole',title:'Sector 12 main road pe bada pothole, bikes fisal rahi hain',area:'Kharghar, Sector 12',desc:'Palm Beach road wale turn pe 2 hafte se bada gaddha hai. Baarish mein paani bhar jaata hai, dikhta hi nahi. Kal ek delivery rider gir gaya. Please jaldi repair karo.',author:'Aarav',status:2,votes:148,ts:now-1000*60*60*26,mine:false,
+    comments:[{author:'Sneha',text:'Main bhi wahi se jaati hoon, sach mein dangerous hai. Upvoted!',ts:now-1000*60*60*20},{author:'Rohan',text:'Ward office mein complaint number bhi daal do, follow-up easy hoga.',ts:now-1000*60*60*9}]},
+   {id:'s2',cat:'garbage',title:'College gate ke saamne kachre ka dher, 4 din se nahi utha',area:'Nerul, near college gate',desc:'Dustbin overflow ho gaya hai, poora kachra footpath pe hai. Students ko badboo se guzarna padta hai. Daily pickup hona chahiye yahan.',author:'Priya',status:1,votes:96,ts:now-1000*60*60*8,mine:false,
+    comments:[{author:'Kabir',text:'Photo ke saath municipal app pe bhi daalo, main support karta hoon.',ts:now-1000*60*60*5}]},
+   {id:'s3',cat:'streetlight',title:'Station se ghar tak ki gali mein 5 streetlights band',area:'Airoli, Sector 8 lane',desc:'Raat 9 baje ke baad poori gali andheri ho jaati hai. Girls ke liye hostel se aana unsafe lagta hai. Ek-ek karke saari lights band ho gayi hain.',author:'Meera',status:0,votes:173,ts:now-1000*60*60*3,mine:false,comments:[]},
+   {id:'s4',cat:'water',title:'Subah sirf 20 minute paani, woh bhi ganda',area:'Belapur, Sector 15',desc:'Ek hafte se paani ka pressure bahut kam hai aur rang bhi peela aa raha hai. Building ke 40 families pareshan hain. Tanker pe paisa kharch ho raha hai.',author:'Vikram',status:2,votes:121,ts:now-1000*60*60*50,mine:false,
+    comments:[{author:'Ananya',text:'Hamari building mein bhi same issue hai, pipeline check hona chahiye.',ts:now-1000*60*60*30}]},
+   {id:'s5',cat:'park',title:'Park ke jhoole toote hue, bacche khel nahi pa rahe',area:'Thane West, garden near station',desc:'Play area ke 3 jhoole aur slide tooti hui hai, lohe ke kinare nikle hue hain. Bacchon ke liye risky hai. Repair ya replace karo please.',author:'Sana',status:3,votes:84,ts:now-1000*60*60*24*6,mine:false,
+    comments:[{author:'Dev',text:'Update: kal naye jhoole lag gaye, bacche khush hain! 🎉',ts:now-1000*60*60*24}]},
+   {id:'s6',cat:'wifi',title:'Library ke bahar free Wi-Fi zone chahiye students ke liye',area:'Kharghar, central library',desc:'Library ke andar jagah kam padti hai. Bahar ke park area mein free public Wi-Fi ho to students group study aur online classes kar sakte hain.',author:'Ishaan',status:1,votes:67,ts:now-1000*60*60*14,mine:false,comments:[]}
+  ];
+}
+
+var store = {
+  get:function(k,f){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):f; }catch(e){ return f; } },
+  set:function(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+var lang = store.get('yv_lang','hinglish');
+if(!I18N[lang]) lang='hinglish';
+var posts = [], upvoted = {}, saved = {}, pollVote = -1;
+var currentUser = null; /* {key,name} */
+var searchQ = '', cityFilter = 'all';
+var activeFilter = 'all';
+var pickCat = 'pothole';
+var openComments = {};
+
+function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function clean(s,max){ return String(s||'').replace(/[\u0000-\u001f\u007f]/g,'').replace(/\s+/g,' ').trim().slice(0,max); }
+function maskPhones(s){
+  return String(s==null?'':s)
+    .replace(/(\+91[\s-]?|0)?([6-9]\d{4})[\s-]?(\d{5})\b/g,'••••••$3')
+    .replace(/\b(\d{5})[\s-](\d{5})\b/g,'••••••$2');
+}
+function disp(s){ return esc(maskPhones(s)); }
+function hasSensitive(s){
+  var str = String(s);
+  if(/[A-Za-z]{5}\d{4}[A-Za-z]/.test(str)) return true;            /* PAN */
+  if(/\b\d{4}[\s-]\d{4}[\s-]\d{4}\b/.test(str)) return true;  /* Aadhaar grouped */
+  if(/\b\d{12}\b/.test(str)) return true;                          /* Aadhaar */
+  if(/\b\d{13,19}\b/.test(str)) return true;                       /* card / long account */
+  if(/(bank|account|a\/c|ifsc|card number|cvv|खाता|बँक)/i.test(str) && /\d{6,}/.test(str.replace(/[\s-]/g,''))) return true;
+  return false;
+}
+function timeAgo(ts){
+  var m = Math.floor((Date.now()-ts)/60000);
+  if(m<1) return t('justNow');
+  if(m<60) return t('minsAgo').replace('{n}',m);
+  var h = Math.floor(m/60);
+  if(h<24) return t('hoursAgo').replace('{n}',h);
+  return t('daysAgo').replace('{n}',Math.floor(h/24));
+}
+function catOf(id){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i]; return CATS[0]; }
+function saveAll(){
+  store.set('yv_lang',lang);
+  if(currentUser){
+    store.set('yv_data_'+currentUser.key,{posts:posts,upvoted:upvoted,saved:saved,pollVote:pollVote});
+  }
+}
+function loadProfileData(key){
+  var d = store.get('yv_data_'+key, null);
+  if(!d || !Array.isArray(d.posts)){
+    d = {posts:seedPosts(),upvoted:{},saved:{},pollVote:-1};
+    store.set('yv_data_'+key,d);
+  }
+  posts=d.posts; upvoted=d.upvoted||{}; saved=d.saved||{};
+  pollVote=(typeof d.pollVote==='number')?d.pollVote:-1;
+  activeFilter='all'; searchQ=''; cityFilter='all'; openComments={};
+  var si=document.getElementById('searchInput'); if(si) si.value='';
+}
+var toastTimer=null;
+function toast(msg){
+  var el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.classList.remove('show');},3200);
+}
+
+/* ================= render ================= */
+function renderStatic(){
+  document.documentElement.lang = (lang==='hi')?'hi':(lang==='mr')?'mr':'en';
+  var nodes=document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<nodes.length;i++){ nodes[i].textContent=t(nodes[i].getAttribute('data-i18n')); }
+  var btns=document.querySelectorAll('.lang-btn');
+  for(var j=0;j<btns.length;j++){ btns[j].classList.toggle('active',btns[j].getAttribute('data-lang')===lang); }
+  document.getElementById('fTitle').placeholder=t('fTitleHint');
+  document.getElementById('searchInput').placeholder=t('searchPh');
+  document.getElementById('authSubmit').textContent=(authMode==='signup'?t('signupBtn'):t('loginBtn'));
+  renderTicker(); renderProfileList(); updateCityOptions();
+  renderFilters(); renderCatPick(); renderFeed(); renderPoll(); renderRights(); renderVote(); renderReps(); renderSchemes(); renderStats();
+}
+function animateNum(el,to){
+  var from=parseInt(el.getAttribute('data-v')||'0',10)||0;
+  el.setAttribute('data-v',to);
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent=to; return; }
+  var start=null;
+  function step(ts){
+    if(!start) start=ts;
+    var k=Math.min(1,(ts-start)/650), e=1-Math.pow(1-k,3);
+    el.textContent=Math.round(from+(to-from)*e);
+    if(k<1 && el.getAttribute('data-v')==String(to)) requestAnimationFrame(step);
+    else el.textContent=to;
+  }
+  requestAnimationFrame(step);
+}
+function renderStats(){
+  var votes=0,fixed=0;
+  posts.forEach(function(p){ votes+=p.votes; if(p.status===3) fixed++; });
+  animateNum(document.getElementById('statIssues'),posts.length);
+  animateNum(document.getElementById('statVotes'),votes);
+  animateNum(document.getElementById('statFixed'),fixed);
+  animateNum(document.getElementById('statSaved'),Object.keys(saved).filter(function(k){return saved[k];}).length);
+}
+function renderTicker(){
+  var items=CATS.map(function(c){return c.icon+' '+t('cat_'+c.id);}).concat(['✊ '+t('kick'),'🗳️ '+t('voterGuide'),'🏛️ CPGRAMS · Aaple Sarkar']);
+  var html=items.map(function(x){return '<span>'+esc(x)+' ✦</span>';}).join('');
+  document.getElementById('tickerTrack').innerHTML=html+html;
+}
+function cityOf(area){ return String(area||'').split(',')[0].trim(); }
+function updateCityOptions(){
+  var sel=document.getElementById('citySelect'); if(!sel) return;
+  var cities={};
+  posts.forEach(function(p){ var c=cityOf(p.area); if(c) cities[c]=true; });
+  var list=Object.keys(cities).sort();
+  sel.innerHTML='<option value="all">'+esc(t('allCities'))+'</option>'+list.map(function(c){
+    return '<option value="'+esc(c)+'">📍 '+esc(c)+'</option>';
+  }).join('');
+  sel.value=(cityFilter==='all'||cities[cityFilter])?cityFilter:'all';
+  cityFilter=sel.value;
+}
+function renderFilters(){
+  var html='<button class="chip'+(activeFilter==='all'?' active':'')+'" data-filter="all">🌈 '+esc(t('all'))+'</button>';
+  CATS.forEach(function(c){
+    html+='<button class="chip'+(activeFilter===c.id?' active':'')+'" data-filter="'+c.id+'">'+c.icon+' '+esc(t('cat_'+c.id))+'</button>';
+  });
+  html+='<button class="chip'+(activeFilter==='saved'?' active':'')+'" data-filter="saved">'+esc(t('savedOnly'))+'</button>';
+  document.getElementById('filters').innerHTML=html;
+}
+function renderCatPick(){
+  document.getElementById('catPick').innerHTML=CATS.map(function(c){
+    return '<button type="button" class="chip'+(pickCat===c.id?' sel':'')+'" data-pick="'+c.id+'">'+c.icon+' '+esc(t('cat_'+c.id))+'</button>';
+  }).join('');
+}
+function trackHtml(status){
+  var html='<div class="track" aria-label="'+esc(t('st'+status))+'">';
+  for(var i=0;i<4;i++){
+    var cls=i<status?'done':(i===status?'now':'');
+    if(status===3 && i===3) cls='done';
+    html+='<div class="step '+cls+'"><span class="dotp"></span><span>'+esc(t('st'+i))+'</span></div>';
+    if(i<3) html+='<div class="bar'+(i<status?' done':'')+'"></div>';
+  }
+  return html+'</div>';
+}
+function renderFeed(){
+  var list=posts.slice().sort(function(a,b){ return b.votes-a.votes || b.ts-a.ts; });
+  if(activeFilter==='saved') list=list.filter(function(p){return saved[p.id];});
+  else if(activeFilter!=='all') list=list.filter(function(p){return p.cat===activeFilter;});
+  if(cityFilter!=='all') list=list.filter(function(p){return cityOf(p.area)===cityFilter;});
+  if(searchQ){
+    var q=searchQ.toLowerCase();
+    list=list.filter(function(p){ return (p.title+' '+p.area+' '+p.desc).toLowerCase().indexOf(q)>-1; });
+  }
+  var feed=document.getElementById('feed');
+  if(!list.length){
+    feed.innerHTML='<div class="empty"><span class="big">🌱</span>'+esc(activeFilter==='saved'?t('emptySaved'):t('emptyFeed'))+'<br>'+esc(t('emptyHint'))+'</div>';
+    return;
+  }
+  feed.innerHTML=list.map(function(p,idx){
+    var c=catOf(p.cat);
+    var commentsHtml=p.comments.map(function(cm){
+      return '<div class="comment"><b>'+disp(cm.author)+'</b> <time>· '+esc(timeAgo(cm.ts))+'</time><p>'+disp(cm.text)+'</p></div>';
+    }).join('') || '<p class="hint">'+esc(t('noComments'))+'</p>';
+    return '<article class="card issue-card" style="--d:'+(Math.min(idx,8)*70)+'ms" data-id="'+esc(p.id)+'">'
+      +'<div class="issue-top"><span class="cat-sticker" style="background:'+c.color+'">'+c.icon+' '+esc(t('cat_'+c.id))+'</span>'
+      +'<span class="status-pill" style="background:'+STATUS_COLORS[p.status]+'">'+esc(t('st'+p.status))+'</span></div>'
+      +'<h3 data-act="detail" role="button" tabindex="0">'+disp(p.title)+'</h3>'
+      +'<p class="desc">'+disp(p.desc)+'</p>'
+      +'<div class="meta"><span>📍 '+disp(p.area)+'</span><span>🙋 '+disp(p.mine?(currentUser?currentUser.name:t('you')):p.author)+'</span><span>🕐 '+esc(timeAgo(p.ts))+'</span></div>'
+      +trackHtml(p.status)
+      +'<div class="actions">'
+      +'<button class="act-btn'+(upvoted[p.id]?' voted':'')+'" data-act="upvote">⬆️ '+esc(t('upvote'))+' · '+p.votes+'</button>'
+      +'<button class="act-btn" data-act="comments">💬 '+esc(t('comments'))+' · '+p.comments.length+'</button>'
+      +'<button class="act-btn'+(saved[p.id]?' saved':'')+'" data-act="save">'+(saved[p.id]?'★ '+esc(t('savedBtn')):'☆ '+esc(t('save')))+'</button>'
+      +(p.mine && p.status<3 ? '<button class="act-btn advance" data-act="advance">'+esc(t('advance'))+'</button>' : '')
+      +(p.mine ? '<button class="act-btn danger" data-act="delete">🗑️ '+esc(t('deleteBtn'))+'</button>' : '')
+      +'<button class="act-btn detailb" data-act="detail">👀 '+esc(t('viewDetails'))+'</button>'
+      +'<button class="act-btn escalate" data-act="escalate">'+esc(t('escalate'))+'</button>'
+      +'<button class="act-btn shareb" data-act="share">'+esc(t('share'))+'</button>'
+      +'</div>'
+      +'<div class="comments'+(openComments[p.id]?' open':'')+'">'+commentsHtml
+      +'<form class="cform" data-cform="'+esc(p.id)+'"><input maxlength="240" placeholder="'+esc(t('commentPh'))+'" aria-label="'+esc(t('comments'))+'"><button class="btn small sunny" type="submit">'+esc(t('commentBtn'))+'</button></form>'
+      +'</div></article>';
+  }).join('');
+}
+function renderPoll(){
+  document.getElementById('pollQ').textContent=t('pollQ');
+  var counts=POLL_BASE.slice();
+  if(pollVote>=0) counts[pollVote]++;
+  var total=counts.reduce(function(a,b){return a+b;},0);
+  document.getElementById('pollOpts').innerHTML=t('pollOpts').map(function(opt,i){
+    var pct=total?Math.round(counts[i]/total*100):0;
+    var show=pollVote>=0;
+    return '<button class="poll-opt'+(pollVote===i?' mine':'')+'" data-poll="'+i+'">'
+      +'<span class="fill" style="width:'+(show?pct:0)+'%"></span>'
+      +'<span class="row"><span>'+esc(opt)+(pollVote===i?' ✓':'')+'</span>'
+      +(show?'<span>'+pct+'% · '+counts[i]+'</span>':'')+'</span></button>';
+  }).join('');
+  document.getElementById('pollNote').textContent=t('pollNote').replace('{n}',total);
+}
+function renderRights(){
+  var colors=['#FFF3C4','#FFE0EC','#D8F7F0','#E4DEFF','#FFE8D6','#E8FBF6'];
+  document.getElementById('rightsGrid').innerHTML=t('rights').map(function(r,i){
+    return '<div class="right-card" style="--d:'+(i*70)+'ms;background:'+colors[i%colors.length]+'"><span class="ric">'+r[0]+'</span><h3>'+esc(r[1])+'</h3><p>'+esc(r[2])+'</p><span class="law">'+esc(r[3])+'</span></div>';
+  }).join('');
+}
+function renderVote(){
+  var colors=['#FFD23F','#FF5D8F','#22C3AA','#7C5CFF'];
+  document.getElementById('voteSteps').innerHTML=t('voteSteps').map(function(s,i){
+    return '<div class="step-card" style="--d:'+(i*70)+'ms"><span class="step-num" style="background:'+colors[i]+';color:'+(i===1||i===3?'#fff':'#17131F')+'">'+(i+1)+'</span><div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div></div>';
+  }).join('');
+}
+function renderReps(){
+  document.getElementById('repsGrid').innerHTML=t('reps').map(function(r,i){
+    return '<div class="rep-card c'+(i+1)+'" style="--d:'+(i*80)+'ms"><span class="verified">'+esc(t('verified'))+'</span>'
+      +'<span class="rep-role">'+esc(r[1]==='mp'?t('roleMP'):t('roleMLA'))+'</span>'
+      +'<h3>'+esc(r[0])+'</h3><p class="seat">📍 '+esc(r[2])+'</p><p class="party">🏳️ '+esc(r[3])+'</p></div>';
+  }).join('');
+}
+function renderSchemes(){
+  var colors=['#FFF3C4','#D8F7F0','#FFE0EC'];
+  document.getElementById('schemesGrid').innerHTML=t('schemes').map(function(s,i){
+    return '<div class="scheme-card" style="--d:'+(i*80)+'ms;background:'+colors[i%colors.length]+'"><span class="sic">'+s[0]+'</span>'
+      +'<h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p><p class="who">'+esc(s[3])+'</p>'
+      +'<p class="official">'+esc(t('officialPortal'))+': '+esc(s[5])+'</p>'
+      +'<a class="btn small primary" href="'+esc(s[4])+'" target="_blank" rel="noopener noreferrer">'+esc(t('openPortal'))+'</a></div>';
+  }).join('');
+}
+
+/* ================= events ================= */
+function switchTab(name){
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.toggle('active',b.getAttribute('data-tab')===name); });
+  document.querySelectorAll('section.panel').forEach(function(p){ p.classList.toggle('open',p.id==='panel-'+name); });
+}
+document.querySelectorAll('.tab-btn').forEach(function(b){
+  b.addEventListener('click',function(){ switchTab(b.getAttribute('data-tab')); });
+});
+document.querySelectorAll('[data-goto]').forEach(function(b){
+  b.addEventListener('click',function(){
+    switchTab(b.getAttribute('data-goto'));
+    document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+document.querySelectorAll('.lang-btn').forEach(function(b){
+  b.addEventListener('click',function(){ lang=b.getAttribute('data-lang'); saveAll(); renderStatic(); });
+});
+function openPostForm(){
+  switchTab('feed');
+  document.getElementById('postForm').classList.add('open');
+  document.getElementById('postForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('heroPostBtn').addEventListener('click',openPostForm);
+document.getElementById('togglePostBtn').addEventListener('click',function(){
+  document.getElementById('postForm').classList.toggle('open');
+});
+document.getElementById('cancelPostBtn').addEventListener('click',function(){
+  document.getElementById('postForm').classList.remove('open');
+});
+document.getElementById('catPick').addEventListener('click',function(e){
+  var b=e.target.closest('[data-pick]'); if(!b) return;
+  pickCat=b.getAttribute('data-pick'); renderCatPick();
+});
+document.getElementById('filters').addEventListener('click',function(e){
+  var b=e.target.closest('[data-filter]'); if(!b) return;
+  activeFilter=b.getAttribute('data-filter'); renderFilters(); renderFeed();
+});
+document.getElementById('postForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var title=clean(document.getElementById('fTitle').value,90);
+  var area=clean(document.getElementById('fArea').value,60);
+  var desc=clean(document.getElementById('fDesc').value,500);
+  var name=clean(document.getElementById('fName').value,30);
+  var err=document.getElementById('formErr');
+  function fail(msg){ err.textContent=msg; err.classList.add('show'); }
+  if(title.length<5 || !area || desc.length<10){ fail(t('errFill')); return; }
+  if(hasSensitive(title+' '+area+' '+desc+' '+name)){ fail(t('errSensitive')); return; }
+  err.classList.remove('show');
+  var post={id:'u'+Date.now().toString(36),cat:pickCat,title:title,area:area,desc:desc,
+    author:name||(currentUser?currentUser.name:t('anonymous')),status:0,votes:1,ts:Date.now(),mine:true,comments:[]};
+  posts.unshift(post); upvoted[post.id]=true; activeFilter='all';
+  saveAll();
+  e.target.reset();
+  document.getElementById('postForm').classList.remove('open');
+  renderFilters(); updateCityOptions(); renderFeed(); renderStats();
+  toast(t('toastPosted'));
+  document.getElementById('feed').scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('feed').addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(!b) return;
+  var card=e.target.closest('[data-id]'); if(!card) return;
+  var id=card.getAttribute('data-id');
+  var post=null;
+  posts.forEach(function(p){ if(p.id===id) post=p; });
+  if(!post) return;
+  var act=b.getAttribute('data-act');
+  if(act==='escalate'){ openEscalate(post); return; }
+  if(act==='share'){ openShare(post); return; }
+  if(act==='detail'){ openDetail(post); return; }
+  if(act==='upvote'){
+    if(upvoted[id]){ delete upvoted[id]; post.votes=Math.max(0,post.votes-1); }
+    else{ upvoted[id]=true; post.votes++; }
+  }else if(act==='save'){
+    if(saved[id]) delete saved[id]; else saved[id]=true;
+  }else if(act==='comments'){
+    openComments[id]=!openComments[id];
+  }else if(act==='advance' && post.mine && post.status<3){
+    post.status++;
+    toast(post.status===3?t('toastFixed'):t('toastStatus'));
+  }else if(act==='delete' && post.mine){
+    posts=posts.filter(function(p){return p.id!==id;});
+    delete upvoted[id]; delete saved[id];
+    toast(t('toastDeleted'));
+  }
+  saveAll(); updateCityOptions(); renderFeed(); renderStats();
+});
+document.getElementById('feed').addEventListener('submit',function(e){
+  var form=e.target.closest('[data-cform]'); if(!form) return;
+  e.preventDefault();
+  var id=form.getAttribute('data-cform');
+  var input=form.querySelector('input');
+  var text=clean(input.value,240);
+  if(!text || hasSensitive(text)){ toast(t('errComment')); return; }
+  posts.forEach(function(p){
+    if(p.id===id) p.comments.push({author:currentUser?currentUser.name:t('you'),text:text,ts:Date.now()});
+  });
+  openComments[id]=true;
+  saveAll(); renderFeed();
+});
+document.getElementById('pollOpts').addEventListener('click',function(e){
+  var b=e.target.closest('[data-poll]'); if(!b) return;
+  pollVote=parseInt(b.getAttribute('data-poll'),10);
+  saveAll(); renderPoll(); toast(t('toastPoll'));
+});
+document.getElementById('ageCheckBtn').addEventListener('click',function(){
+  var v=document.getElementById('dobInput').value;
+  var out=document.getElementById('ageResult');
+  out.classList.add('show');
+  if(!v){ out.textContent=t('ageErr'); return; }
+  var dob=new Date(v+'T00:00:00'), now=new Date();
+  if(isNaN(dob.getTime()) || dob>now){ out.textContent=t('ageErr'); return; }
+  var age=now.getFullYear()-dob.getFullYear();
+  var m=now.getMonth()-dob.getMonth();
+  if(m<0 || (m===0 && now.getDate()<dob.getDate())) age--;
+  if(age>=18){
+    out.textContent=t('ageYes').replace('{age}',age);
+  }else{
+    var eighteen=new Date(dob.getFullYear()+18,dob.getMonth(),dob.getDate());
+    var loc=(lang==='hi'||lang==='mr')?'hi-IN':'en-IN';
+    out.textContent=t('ageNo').replace('{age}',age).replace('{date}',eighteen.toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric'}));
+  }
+});
+
+
+/* ================= flagship: auth, sheets, search ================= */
+var SHARE_URL='https://yuvavoice-civic-hub-public-dakshbisht22792-8018s-projects.vercel.app/';
+var authMode='login', lockTimer=null;
+function getProfiles(){ return store.get('yv_profiles_v2',{}); }
+function setProfiles(p){ store.set('yv_profiles_v2',p); }
+function profileKey(name){ return name.trim().toLowerCase().replace(/\s+/g,' '); }
+function randomSalt(){
+  var a=new Uint8Array(16);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+  else for(var i=0;i<16;i++) a[i]=Math.floor(Math.random()*256);
+  return Array.prototype.map.call(a,function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
+}
+function hashPassword(salt,password){
+  if(!(window.crypto && crypto.subtle && crypto.subtle.digest)) return Promise.reject(new Error('no-subtle'));
+  var data=new TextEncoder().encode(salt+':'+password);
+  return crypto.subtle.digest('SHA-256',data).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
+  });
+}
+function authError(msg){
+  var el=document.getElementById('authErr');
+  el.textContent=msg; el.classList.add('show');
+}
+function clearAuthError(){ document.getElementById('authErr').classList.remove('show'); }
+function fmtCountdown(ms){
+  var s=Math.ceil(ms/1000), m=Math.floor(s/60); s=s%60;
+  return m+':'+('0'+s).slice(-2);
+}
+function watchLockout(key){
+  clearInterval(lockTimer);
+  function tick(){
+    var prof=getProfiles()[key];
+    var btn=document.getElementById('authSubmit');
+    if(prof && prof.lockUntil && prof.lockUntil>Date.now()){
+      authError(t('errLocked').replace('{time}',fmtCountdown(prof.lockUntil-Date.now())));
+      btn.disabled=true; btn.style.opacity='.55';
+    }else{
+      clearInterval(lockTimer); btn.disabled=false; btn.style.opacity='';
+      if(prof && prof.lockUntil){ prof.lockUntil=0; prof.fails=0; var all=getProfiles(); all[key]=prof; setProfiles(all); clearAuthError(); }
+    }
+  }
+  tick(); lockTimer=setInterval(tick,1000);
+}
+function renderProfileList(){
+  var profiles=getProfiles(), keys=Object.keys(profiles);
+  var el=document.getElementById('profileList'); if(!el) return;
+  el.innerHTML=keys.map(function(k){
+    return '<button type="button" data-profile="'+esc(k)+'">👤 '+esc(profiles[k].name)+'</button>';
+  }).join('');
+}
+function setAuthMode(mode){
+  authMode=mode; clearAuthError();
+  document.getElementById('authTabLogin').classList.toggle('active',mode==='login');
+  document.getElementById('authTabSignup').classList.toggle('active',mode==='signup');
+  document.getElementById('authSubmit').textContent=(mode==='signup'?t('signupBtn'):t('loginBtn'));
+  document.getElementById('authPass').setAttribute('autocomplete',mode==='signup'?'new-password':'current-password');
+}
+function enterApp(key,name){
+  currentUser={key:key,name:name};
+  store.set('yv_session_v2',key);
+  loadProfileData(key);
+  document.getElementById('authScreen').hidden=true;
+  document.getElementById('appRoot').hidden=false;
+  document.getElementById('profileName').textContent=name;
+  document.getElementById('profileAvatar').textContent=name.charAt(0).toUpperCase();
+  var nf=document.getElementById('fName'); if(nf && !nf.value) nf.value=name;
+  renderStatic();
+  window.scrollTo(0,0);
+}
+function leaveApp(){
+  saveAll();
+  currentUser=null;
+  try{ localStorage.removeItem('yv_session_v2'); }catch(e){}
+  posts=[]; upvoted={}; saved={}; pollVote=-1;
+  document.getElementById('appRoot').hidden=true;
+  document.getElementById('authScreen').hidden=false;
+  document.getElementById('authPass').value='';
+  setAuthMode('login'); renderProfileList(); renderStatic();
+  window.scrollTo(0,0);
+}
+document.getElementById('authTabLogin').addEventListener('click',function(){ setAuthMode('login'); });
+document.getElementById('authTabSignup').addEventListener('click',function(){ setAuthMode('signup'); });
+document.getElementById('eyeBtn').addEventListener('click',function(){
+  var inp=document.getElementById('authPass');
+  inp.type=(inp.type==='password')?'text':'password';
+});
+document.getElementById('profileList').addEventListener('click',function(e){
+  var b=e.target.closest('[data-profile]'); if(!b) return;
+  var prof=getProfiles()[b.getAttribute('data-profile')];
+  if(!prof) return;
+  setAuthMode('login');
+  document.getElementById('authName').value=prof.name;
+  document.getElementById('authPass').focus();
+  if(prof.lockUntil && prof.lockUntil>Date.now()) watchLockout(b.getAttribute('data-profile'));
+  else{
+    clearInterval(lockTimer); clearAuthError();
+    var btn=document.getElementById('authSubmit'); btn.disabled=false; btn.style.opacity='';
+  }
+});
+document.getElementById('authName').addEventListener('input',function(){
+  var prof=getProfiles()[profileKey(this.value)];
+  if(!prof || !(prof.lockUntil && prof.lockUntil>Date.now())){
+    clearInterval(lockTimer);
+    var btn=document.getElementById('authSubmit'); btn.disabled=false; btn.style.opacity='';
+  }
+});
+document.getElementById('authForm').addEventListener('submit',function(e){
+  e.preventDefault(); clearAuthError();
+  var name=clean(document.getElementById('authName').value,30);
+  var password=document.getElementById('authPass').value;
+  if(name.length<2 || !/^[\p{L}\p{N} .'-]+$/u.test(name)){ authError(t('errName')); return; }
+  if(password.length<6){ authError(t('errPass')); return; }
+  var key=profileKey(name), profiles=getProfiles(), prof=profiles[key];
+  var btn=document.getElementById('authSubmit'); btn.disabled=true;
+  function done(){ btn.disabled=false; }
+  if(authMode==='signup'){
+    if(prof){ done(); authError(t('errExists')); return; }
+    var salt=randomSalt();
+    hashPassword(salt,password).then(function(hash){
+      var all=getProfiles();
+      all[key]={name:name,salt:salt,hash:hash,created:Date.now(),fails:0,lockUntil:0};
+      setProfiles(all); done();
+      enterApp(key,name);
+      toast(t('hello')+', '+name+'! ✊');
+    }).catch(function(){ done(); authError(t('errHash')); });
+    return;
+  }
+  if(!prof){ done(); authError(t('errNoProfile')); return; }
+  if(prof.lockUntil && prof.lockUntil>Date.now()){ done(); watchLockout(key); return; }
+  hashPassword(prof.salt,password).then(function(hash){
+    done();
+    if(hash===prof.hash){
+      prof.fails=0; prof.lockUntil=0;
+      var all=getProfiles(); all[key]=prof; setProfiles(all);
+      enterApp(key,prof.name);
+      toast(t('hello')+', '+prof.name+'! ✊');
+    }else{
+      prof.fails=(prof.fails||0)+1;
+      if(prof.fails>=5){
+        prof.lockUntil=Date.now()+15*60*1000; prof.fails=0;
+        var all2=getProfiles(); all2[key]=prof; setProfiles(all2);
+        watchLockout(key);
+      }else{
+        var all3=getProfiles(); all3[key]=prof; setProfiles(all3);
+        authError(t('errWrong').replace('{n}',5-prof.fails));
+      }
+      document.getElementById('authPass').value='';
+    }
+  }).catch(function(){ done(); authError(t('errHash')); });
+});
+document.getElementById('logoutBtn').addEventListener('click',leaveApp);
+document.getElementById('switchBtn').addEventListener('click',leaveApp);
+
+/* search + city */
+document.getElementById('searchInput').addEventListener('input',function(e){
+  searchQ=clean(e.target.value,80); renderFeed();
+});
+document.getElementById('citySelect').addEventListener('change',function(e){
+  cityFilter=e.target.value; renderFeed();
+});
+
+/* sheets */
+function openSheet(html){
+  document.getElementById('sheetCard').innerHTML=html;
+  document.getElementById('sheetOverlay').hidden=false;
+}
+function closeSheet(){ document.getElementById('sheetOverlay').hidden=true; }
+document.getElementById('sheetOverlay').addEventListener('click',function(e){
+  if(e.target===this || e.target.closest('[data-close]')) closeSheet();
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeSheet(); });
+function sheetHead(title){
+  return '<div class="sheet-head"><h3>'+title+'</h3><button class="sheet-close" data-close aria-label="Close">✕</button></div>';
+}
+function findPost(id){ var f=null; posts.forEach(function(p){ if(p.id===id) f=p; }); return f; }
+function copyText(text){
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    toast(ok?t('copied'):t('copyFailed'));
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(t('copied')); },fallback);
+  }else fallback();
+}
+function complaintText(p){
+  var date=new Date(p.ts).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  return 'Respected Sir/Madam,\n\n'
+    +'I wish to bring to your notice a civic issue in our area.\n\n'
+    +'Issue: '+maskPhones(p.title)+'\n'
+    +'Category: '+t('cat_'+p.cat)+'\n'
+    +'Area: '+maskPhones(p.area)+'\n'
+    +'Date first raised: '+date+'\n'
+    +'Current status: '+t('st'+p.status)+' ('+p.votes+' citizens have upvoted this on YuvaVoice)\n\n'
+    +'Details: '+maskPhones(p.desc)+'\n\n'
+    +'I request you to kindly look into this matter and take necessary action at the earliest. '
+    +'Please share the complaint/reference number so we can track the progress.\n\n'
+    +'Thank you.\n'
+    +(currentUser?currentUser.name:'A concerned young citizen')
+    +'\n(via YuvaVoice Civic Hub)';
+}
+function openEscalate(p){
+  openSheet(sheetHead(esc(t('escalateTitle')))
+    +'<p style="font-weight:700;margin-bottom:12px">'+esc(t('escalateSub'))+'</p>'
+    +'<textarea id="complaintBox" readonly>'+esc(complaintText(p))+'</textarea>'
+    +'<div class="sheet-actions"><button class="btn primary" id="copyComplaintBtn">'+esc(t('copyComplaint'))+'</button></div>'
+    +'<div class="govt-links">'
+    +'<a href="https://pgportal.gov.in" target="_blank" rel="noopener noreferrer"><span>🏛️ '+esc(t('cpgrams'))+'<small>'+esc(t('cpgramsSub'))+'</small></span><span>↗</span></a>'
+    +'<a href="https://grievances.maharashtra.gov.in" target="_blank" rel="noopener noreferrer"><span>🟠 '+esc(t('aaple'))+'<small>'+esc(t('aapleSub'))+'</small></span><span>↗</span></a>'
+    +'</div>');
+  document.getElementById('copyComplaintBtn').addEventListener('click',function(){
+    copyText(document.getElementById('complaintBox').value);
+  });
+}
+function shareText(p){
+  return '📣 '+maskPhones(p.title)+'\n📍 '+maskPhones(p.area)+' · Status: '+t('st'+p.status)
+    +'\nApni gali, apni awaaz — YuvaVoice pe issue uthao aur fix karwao! ✊\n'+SHARE_URL;
+}
+function openShare(p){
+  var c=catOf(p.cat);
+  openSheet(sheetHead(esc(t('shareTitle')))
+    +'<div class="preview-card"><span class="cat-sticker" style="background:'+c.color+'">'+c.icon+' '+esc(t('cat_'+c.id))+'</span>'
+    +' <span class="status-pill" style="background:'+STATUS_COLORS[p.status]+'">'+esc(t('st'+p.status))+'</span>'
+    +'<h4>'+disp(p.title)+'</h4><p class="meta">📍 '+disp(p.area)+' · ⬆️ '+p.votes+'</p></div>'
+    +'<div class="share-grid">'
+    +'<a class="btn" style="background:#25D366;color:#fff" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(shareText(p))+'">💬 WhatsApp</a>'
+    +'<a class="btn" style="background:#17131F;color:#fff" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText(p))+'">𝕏 Post on X</a>'
+    +'<button class="btn sunny" id="copyLinkBtn">'+esc(t('copyLink'))+'</button>'
+    +'<button class="btn pinky" id="instaBtn">'+esc(t('instagram'))+'</button>'
+    +'</div>');
+  document.getElementById('copyLinkBtn').addEventListener('click',function(){ copyText(SHARE_URL); });
+  document.getElementById('instaBtn').addEventListener('click',function(){
+    copyText(shareText(p)+'\n#YuvaVoice #ApniGaliApniAwaaz #CivicHub');
+    window.open('https://www.instagram.com/','_blank','noopener');
+  });
+}
+function openDetail(p){
+  var c=catOf(p.cat);
+  openSheet(sheetHead(disp(p.title))
+    +'<div class="issue-top" style="margin-bottom:10px"><span class="cat-sticker" style="background:'+c.color+'">'+c.icon+' '+esc(t('cat_'+c.id))+'</span>'
+    +'<span class="status-pill" style="background:'+STATUS_COLORS[p.status]+'">'+esc(t('st'+p.status))+'</span></div>'
+    +'<p class="desc" style="font-weight:600;margin-bottom:10px">'+disp(p.desc)+'</p>'
+    +'<div class="meta"><span>📍 '+disp(p.area)+'</span><span>🙋 '+esc(t('detailBy'))+': '+disp(p.mine?(currentUser?currentUser.name:t('you')):p.author)+'</span><span>🕐 '+esc(timeAgo(p.ts))+'</span><span>⬆️ '+p.votes+'</span><span>💬 '+p.comments.length+'</span></div>'
+    +trackHtml(p.status)
+    +'<div class="sheet-actions">'
+    +'<button class="btn" style="background:var(--orange)" id="detailEscalate">'+esc(t('escalate'))+'</button>'
+    +'<button class="btn" style="background:var(--sky)" id="detailShare">'+esc(t('share'))+'</button>'
+    +'</div>');
+  document.getElementById('detailEscalate').addEventListener('click',function(){ openEscalate(p); });
+  document.getElementById('detailShare').addEventListener('click',function(){ openShare(p); });
+}
+
+/* boot: restore session or show login */
+(function boot(){
+  var key=store.get('yv_session_v2',null);
+  var prof=key?getProfiles()[key]:null;
+  if(prof){ enterApp(key,prof.name); }
+  else{ setAuthMode('login'); renderStatic(); }
+})();
+
+</script>
+</body>
+</html>

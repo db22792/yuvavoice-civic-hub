@@ -29,7 +29,8 @@ A bold sticker-style civic hub for young India — built 11 Dec 2026 as part of 
 
 ## Security
 
-- Passwords are stored only as a **salted hash** — never in plain text
+- Passwords are stored only as a **salted hash** — never in plain text. Since the 11 Dec 2026 security audit, new passwords use **PBKDF2 with 100,000 iterations (SHA-256)** via WebCrypto; older accounts are transparently upgraded to PBKDF2 on their next successful login
+- **Content-Security-Policy header** (added in the 11 Dec 2026 security audit) limiting scripts, styles, images, fonts, connections and frames to the app itself and the Google sign-in/fonts origins
 - **15-minute lockout after 5 wrong passwords** for the same profile
 - All user-entered text is sanitised and escaped on display (XSS-safe) — a `<script>` tag in a post shows as harmless plain text
 - Phone numbers are masked when shown
